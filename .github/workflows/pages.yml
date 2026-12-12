@@ -1,0 +1,47 @@
+name: Portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Install Hugo 0.145.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.145.0/hugo_0.145.0_linux-amd64.tar.gz -o hugo.tgz
+          echo "5be7b7d5026d01515685a8aad1ca015133c0569688819f139ae9fb21e33fd9aa  hugo.tgz" | sha256sum -c -
+          tar -xzf hugo.tgz hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build and verify both languages
+        env:
+          URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sh preview/build.sh "${URL%/}/"
+          node --input-type=module --check < static/site.js
+          node --check preview/editor.js
+          python3 tests/check.py "${URL%/}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,6 @@
+{{- $image := resources.Get (strings.TrimPrefix "/" .src) -}}
+<a class="zoom {{ .class }}" href="{{ $image.RelPermalink }}" data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}"
+   data-alt="{{ .alt }}" data-caption="{{ .caption }}" aria-label="{{ T "open" }} · {{ .caption }}">
+  {{ if ne .class "quick" }}{{ partial "image.html" (dict "src" .src "width" 1440 "alt" .alt "eager" .eager) }}{{ end }}
+  <span class="plus" aria-hidden="true"></span>
+</a>

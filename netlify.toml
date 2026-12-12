@@ -1,0 +1,6 @@
+[build]
+  command = 'hugo --minify --baseURL "${URL%/}/"'
+  publish = "dist"
+
+[build.environment]
+  HUGO_VERSION = "0.145.0"

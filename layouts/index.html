@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $works := where site.RegularPages "Section" "paintings" }}
+{{ $years := $works.GroupByParam "year" "desc" }}
+<h1 class="sr">{{ (site.GetPage "/info").Title }} — {{ T "paintings" }}</h1>
+<div class="archive">
+  <nav aria-label="{{ T "years" }}" class="years">
+    <svg aria-hidden="true" width="100%" height="1" class="connector"><line x1="0" x2="100%" stroke="currentColor"/></svg>
+    {{ range $i, $year := $years }}
+      <a href="#y{{ .Key }}" {{ if not $i }}aria-current="location"{{ end }}><span>{{ .Key }}</span></a>
+    {{ end }}
+  </nav>
+  <div class="catalog lightbox" data-view="{{ site.Data.settings.layout }}">
+    <div class="views" role="group" aria-label="{{ T "view" }}">
+      <button aria-pressed="true" aria-label="{{ T "grid" }}" title="{{ T "grid" }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M0 0h8.5v8.5H0zM11.5 0H20v8.5h-8.5zM0 11.5h8.5V20H0zm11.5 0H20V20h-8.5z"/>
+        </svg>
+      </button>
+      <button aria-pressed="false" aria-label="{{ T "list" }}" title="{{ T "list" }}">
+        <svg width="22" height="20" viewBox="0 0 22 20" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M0 2h22M0 10h22M0 18h22"/>
+        </svg>
+      </button>
+    </div>
+    {{ range $i, $year := $years }}
+      <section id="y{{ .Key }}">
+        {{ $project := (index .Pages 0).Params.project }}
+        <h2><span>{{ .Key }}</span>
+          {{ if and $project (eq (len (where .Pages "Params.project" $project)) (len .Pages)) }}
+            {{ with site.GetPage (printf "/exhibitions/%s" $project) }}
+              <a class="bracket" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ end }}
+          {{ end }}
+        </h2>
+        <div class="works">
+          {{ range $n, $work := .Pages.ByWeight }}
+            <div class="item">
+              <a class="piece" href="{{ partial "link.html" . }}">
+                {{ partial "image.html" (dict "src" .Params.image "width" 600 "alt" .Params.alt "eager" (and (eq $i 0) (lt $n 5))) }}
+                <span class="caption">
+                  <strong>{{ .Title }} <span>({{ .Params.year }})</span></strong>
+                  <span>{{ .Params.medium }}</span><span>{{ .Params.size }}</span>
+                  {{ with .Params.project }}{{ with site.GetPage (printf "/exhibitions/%s" .) }}<span>{{ .Title }}</span>{{ end }}{{ end }}
+                </span>
+              </a>
+              {{ partial "zoom.html" (dict "src" .Params.image "class" "quick" "alt" .Params.alt "caption" (partial "caption.html" .)) }}
+            </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

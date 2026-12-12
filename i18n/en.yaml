@@ -1,0 +1,60 @@
+paintings:
+  other: Paintings
+exhibitions:
+  other: Exhibitions
+info:
+  other: Info
+nav:
+  other: Main navigation
+language:
+  other: Language
+dark:
+  other: Dark background
+top:
+  other: Back to top
+years:
+  other: Years
+view:
+  other: View
+grid:
+  other: Grid view
+list:
+  other: List view
+series:
+  other: Series
+exhibition:
+  other: Exhibition
+work:
+  other: Painting
+caption:
+  other: About this painting
+showWorks:
+  other: Works in this exhibition or series
+crumbs:
+  other: Breadcrumbs
+zoom:
+  other: Zoom
+open:
+  other: Enlarge
+prev:
+  other: Previous image
+next:
+  other: Next image
+close:
+  other: Close
+error:
+  other: The image could not be loaded.
+notFound:
+  other: Page not found
+back:
+  other: Return to paintings
+preview:
+  other: Preview with sample artwork and exhibitions
+notice:
+  other: This design preview uses generated images and fictional exhibition details. The artist’s work and biography will replace the samples.
+description:
+  other: Explore paintings by Nikola Tvetanov, arranged by year and series, with dimensions, materials and exhibition details.
+showsDescription:
+  other: Selected exhibitions by Nikola Tvetanov with dates, venues and the paintings in each show.
+infoDescription:
+  other: About Nikola Tvetanov, painter. Browse the artist’s work and exhibition archive.

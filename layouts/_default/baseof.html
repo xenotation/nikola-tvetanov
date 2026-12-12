@@ -1,0 +1,43 @@
+{{- $cfg := site.Data.settings -}}
+{{- $artist := site.GetPage "/info" -}}
+<!doctype html>
+<html lang="{{ site.LanguageCode }}" class="{{ $cfg.theme }}" style="--accent:{{ $cfg.accent }}">
+<head>
+  {{ partial "head.html" . }}
+  <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+  {{ if ne $cfg.lettering "serif" }}<link rel="preload" as="font" href="{{ "fonts/Fraktur.woff2" | relURL }}" type="font/woff2" crossorigin>{{ end }}
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "vendor/photoswipe.css" | relURL }}">
+  <script>try { if (localStorage.ntDark) document.documentElement.classList.toggle('dark',localStorage.ntDark === 'true') } catch {}</script>
+  <script type="module" src="{{ "site.js" | relURL }}"></script>
+</head>
+<body id="top" data-zoom="{{ T "zoom" }}" data-close="{{ T "close" }}" data-next="{{ T "next" }}" data-prev="{{ T "prev" }}" data-error="{{ T "error" }}">
+  <header class="mast">
+    <a class="name {{ $cfg.lettering }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ $artist.Title }}" lang="en">{{ $cfg.wordmark }}</a>
+    <nav aria-label="{{ T "nav" }}" class="menu">
+      <a class="bracket" href="{{ site.Home.RelPermalink }}" {{ if or .IsHome (eq .Section "paintings") }}aria-current="page"{{ end }}>{{ T "paintings" }}</a>
+      <a class="bracket" href="{{ (site.GetPage "/exhibitions").RelPermalink }}" {{ if eq .Section "exhibitions" }}aria-current="page"{{ end }}>{{ T "exhibitions" }}</a>
+      <a class="bracket" href="{{ $artist.RelPermalink }}" {{ if eq . $artist }}aria-current="page"{{ end }}>{{ T "info" }}</a>
+    </nav>
+    <div class="tools">
+      <nav class="languages" aria-label="{{ T "language" }}">
+        {{ $langs := .AllTranslations }}{{ if eq .Kind "404" }}{{ $langs = site.Home.AllTranslations }}{{ end }}
+        {{ range $langs }}
+          <a lang="{{ .Lang }}" hreflang="{{ .Lang }}" href="{{ .RelPermalink }}" aria-label="{{ .Language.LanguageName }}" title="{{ .Language.LanguageName }}" {{ if eq $.Lang .Lang }}aria-current="true"{{ end }}>{{ upper .Lang }}</a>
+        {{ end }}
+      </nav>
+      <button id="theme" aria-label="{{ T "dark" }}" title="{{ T "dark" }}">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="9.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M11 1.5a9.5 9.5 0 0 0 0 19Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <span>{{ $artist.Title }}{{ if $cfg.sample }} · {{ T "preview" }}{{ end }}</span>
+    <a href="#top">{{ T "top" }}</a>
+  </footer>
+</body>
+</html>

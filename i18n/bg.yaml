@@ -1,0 +1,60 @@
+paintings:
+  other: Живопис
+exhibitions:
+  other: Изложби
+info:
+  other: За автора
+nav:
+  other: Основна навигация
+language:
+  other: Език
+dark:
+  other: Тъмен фон
+top:
+  other: Към началото
+years:
+  other: Години
+view:
+  other: Изглед
+grid:
+  other: Решетка
+list:
+  other: Списък
+series:
+  other: Серия
+exhibition:
+  other: Изложба
+work:
+  other: Картина
+caption:
+  other: За картината
+showWorks:
+  other: Творби от изложбата или серията
+crumbs:
+  other: Навигация
+zoom:
+  other: Мащаб
+open:
+  other: Увеличаване
+prev:
+  other: Предишно изображение
+next:
+  other: Следващо изображение
+close:
+  other: Затваряне
+error:
+  other: Изображението не може да бъде заредено.
+notFound:
+  other: Страницата не е намерена
+back:
+  other: Към картините
+preview:
+  other: Мострени картини и изложби
+notice:
+  other: В проекта за сайта са използвани генерирани изображения и примерни данни за изложби. Те ще бъдат заменени с творби и биография на художника.
+description:
+  other: Картини на Никола Цветанов по години и серии с данни за техниката, размерите и изложбите.
+showsDescription:
+  other: Избрани изложби на Никола Цветанов с дати, места и включени творби.
+infoDescription:
+  other: За художника Никола Цветанов. Разгледайте неговите картини и архив на изложбите.

@@ -1,0 +1,5 @@
+{{- with .Params.start -}}
+  {{ time.Format "02 January" . }}{{ with $.Params.end }} – {{ time.Format "02 January" . }}{{ end }} {{ $.Params.year }}
+{{- else -}}
+  {{ .Params.year }}
+{{- end -}}

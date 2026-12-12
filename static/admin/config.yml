@@ -1,0 +1,98 @@
+backend:
+  name: git-gateway
+  branch: main
+local_backend: true
+media_folder: static/images
+public_folder: /images
+editor:
+  preview: false
+
+i18n:
+  structure: multiple_files
+  locales: [en, bg]
+  default_locale: en
+
+collections:
+  - name: paintings
+    label: Paintings
+    label_singular: Painting
+    folder: content/paintings
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    summary: "{{fields.year}} — {{title}}"
+    sortable_fields: [year, weight, title]
+    fields:
+      - {label: Title, name: title, widget: string, i18n: true}
+      - {label: Year, name: year, widget: number, value_type: int, min: 1000, max: 9999, i18n: duplicate}
+      - {label: Image, name: image, widget: image, choose_url: false, i18n: duplicate}
+      - {label: Image description, name: alt, widget: string, i18n: true}
+      - {label: Technique, name: medium, widget: string, i18n: true}
+      - {label: Dimensions, name: size, widget: string, hint: "Height × width in cm", i18n: true}
+      - {label: Order, name: weight, widget: number, value_type: int, min: 1, default: 1, i18n: duplicate}
+      - label: Series or exhibition
+        name: project
+        widget: relation
+        i18n: duplicate
+        required: false
+        collection: exhibitions
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title, year]
+        hint: Leave empty for a standalone painting.
+      - {label: SEO description, name: description, widget: text, required: false, i18n: true}
+      - {label: Notes, name: body, widget: markdown, required: false, i18n: true}
+
+  - name: exhibitions
+    label: Series and exhibitions
+    label_singular: Series or exhibition
+    folder: content/exhibitions
+    create: true
+    i18n: true
+    summary: "{{fields.year}} — {{title}}"
+    sortable_fields: [year, title]
+    fields:
+      - {label: Title, name: title, widget: string, i18n: true}
+      - {label: Year, name: year, widget: number, value_type: int, min: 1000, max: 9999, i18n: duplicate}
+      - {label: Venue and city, name: venue, widget: string, required: false, i18n: true}
+      - {label: Opening, name: start, widget: datetime, format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Leave both dates empty for a series.", i18n: duplicate}
+      - {label: Closing, name: end, widget: datetime, format: "YYYY-MM-DD", time_format: false, default: "", required: false, i18n: duplicate}
+      - {label: SEO description, name: description, widget: text, required: false, i18n: true}
+      - {label: Text, name: body, widget: markdown, required: false, i18n: true}
+
+  - name: profile
+    label: Artist and settings
+    files:
+      - label: Site settings
+        name: settings
+        file: data/settings.yml
+        fields:
+          - {label: Wordmark, name: wordmark, widget: string}
+          - {label: Lettering, name: lettering, widget: select, options: [outline, solid, serif]}
+          - {label: Default background, name: theme, widget: select, options: [light, dark]}
+          - {label: Default view, name: layout, widget: select, options: [grid, list]}
+          - {label: Zoom accent, name: accent, widget: color, allowInput: true, enableAlpha: false}
+          - {label: Email, name: email, widget: string, required: false}
+          - {label: Instagram username without @, name: instagram, widget: string, required: false}
+          - {label: Website, name: website, widget: string, required: false, pattern: ['^https://', 'Include https://']}
+          - {label: Studio image or portrait, name: photo, widget: image, choose_url: false, required: false}
+          - {label: Default social sharing image, name: share_image, widget: image, choose_url: false}
+          - {label: Google Search Console verification code, name: verification, widget: string, required: false}
+          - {label: Sample content, name: sample, widget: boolean, default: true, hint: "Keep on until all sample records are replaced. This displays the preview notice and disables indexing."}
+          - {label: Allow indexing, name: indexable, widget: boolean, default: false, hint: "Enable only for the final site with Sample content off."}
+      - label: English profile and SEO
+        name: english
+        file: content/info.en.md
+        fields: &profileFields
+          - {label: Artist name, name: title, widget: string}
+          - {label: Practice, name: role, widget: string}
+          - {label: Studio image description, name: photo_alt, widget: string}
+          - {label: Sharing image description, name: share_alt, widget: string}
+          - {label: Paintings page description, name: home_description, widget: text}
+          - {label: Exhibitions page description, name: shows_description, widget: text}
+          - {label: Artist page description, name: description, widget: text}
+          - {label: Biography, name: body, widget: markdown, required: false}
+      - label: Български профил и SEO
+        name: bulgarian
+        file: content/info.bg.md
+        fields: *profileFields

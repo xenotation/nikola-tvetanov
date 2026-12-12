@@ -1,0 +1,8 @@
+{{- $url := .RelPermalink -}}
+{{- $work := . -}}
+{{- with .Params.project -}}
+  {{- with site.GetPage (printf "/exhibitions/%s" .) -}}
+    {{- $url = printf "%s#%s" .RelPermalink $work.File.ContentBaseName -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

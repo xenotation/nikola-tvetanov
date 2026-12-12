@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $cfg := site.Data.settings }}
+<section class="info lightbox">
+  <div>
+    <h1>{{ .Title }}</h1>
+    <div class="role">{{ .Params.role }}</div>
+    {{ .Content }}
+    {{ with $cfg.email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+    {{ with $cfg.instagram }}<p><a href="https://www.instagram.com/{{ . }}/" rel="me noopener">@{{ . }}</a></p>{{ end }}
+    {{ with $cfg.website }}<p><a href="{{ . }}" rel="me noopener">{{ . }}</a></p>{{ end }}
+    {{ if $cfg.sample }}<p>{{ T "notice" }}</p>{{ end }}
+    <p class="info-links"><a class="bracket" href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a> <a class="bracket" href="{{ (site.GetPage "/exhibitions").RelPermalink }}">{{ T "exhibitions" }}</a></p>
+  </div>
+  {{ with $cfg.photo }}
+    {{ partial "zoom.html" (dict "src" . "class" "canvas" "alt" $.Params.photo_alt "caption" $.Params.photo_alt "eager" true) }}
+  {{ end }}
+</section>
+{{ end }}

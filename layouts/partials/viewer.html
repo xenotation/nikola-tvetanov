@@ -1,0 +1,53 @@
+{{ $group := eq .Section "exhibitions" }}
+{{ $show := . }}
+{{ $works := slice . }}
+{{ if $group }}
+  {{ $works = (where (where site.RegularPages "Section" "paintings") "Params.project" .File.ContentBaseName).ByWeight }}
+{{ else if .Params.project }}
+  {{ $show = site.GetPage (printf "/exhibitions/%s" .Params.project) }}
+{{ end }}
+<nav class="crumbs" aria-label="{{ T "crumbs" }}">
+  <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
+  <a href="{{ site.Home.RelPermalink }}#y{{ .Params.year }}">{{ .Params.year }}</a>
+  {{ if and (not $group) .Params.project $show }}<a href="{{ partial "link.html" . }}">{{ $show.Title }}</a>{{ end }}
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+<article class="viewer">
+  {{ if $group }}<h1 class="{{ if $works }}sr{{ end }}">{{ .Title }}</h1>{{ end }}
+  <div class="stage lightbox" aria-live="polite">
+    {{ range $i, $p := $works }}
+      <figure data-name="{{ .File.ContentBaseName }}">
+        {{ partial "zoom.html" (dict "src" .Params.image "class" "canvas" "alt" .Params.alt "caption" (partial "caption.html" .) "eager" (eq $i 0)) }}
+        <figcaption>
+          {{ if $group }}
+            <h2><a href="{{ .RelPermalink }}" title="{{ T "caption" }}">{{ .Title }}</a> <small>({{ .Params.year }})</small></h2>
+          {{ else }}
+            <h1>{{ .Title }} <small>({{ .Params.year }})</small></h1>
+          {{ end }}
+          <p>{{ .Params.medium }}<br>{{ .Params.size }}</p>
+          {{ .Content }}
+          {{ if and (or $group .Params.project) $show }}
+            <div class="show-note">
+              {{ if $show.Params.start }}<a href="{{ (site.GetPage "/exhibitions").RelPermalink }}">{{ T "exhibition" }}</a>{{ else }}{{ T "series" }}{{ end }}
+              <h3><a href="{{ partial "link.html" . }}" class="bracket">{{ $show.Title }}</a></h3>
+              {{ with $show.Params.venue }}{{ . }}<br>{{ end }}
+              {{ partial "dates.html" $show }}
+              {{ if $group }}{{ $show.Content }}{{ end }}
+            </div>
+          {{ end }}
+        </figcaption>
+      </figure>
+    {{ else }}
+      <p>{{ .Params.venue }}<br>{{ partial "dates.html" . }}</p>{{ .Content }}
+    {{ end }}
+  </div>
+  {{ if gt (len $works) 1 }}
+    <nav class="strip" aria-label="{{ T "showWorks" }}">
+      {{ range $works }}
+        <a href="#{{ .File.ContentBaseName }}" aria-label="{{ .Title }}" title="{{ .Title }}">
+          {{ partial "image.html" (dict "src" .Params.image "width" 180 "alt" "") }}
+        </a>
+      {{ end }}
+    </nav>
+  {{ end }}
+</article>

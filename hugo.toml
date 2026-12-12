@@ -1,0 +1,27 @@
+baseURL = "https://xenotation.github.io/nikola-tvetanov/"
+title = "Nikola Tvetanov"
+publishDir = "dist"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+defaultContentLanguage = "en"
+
+[languages.en]
+  languageName = "English"
+  languageCode = "en"
+  weight = 1
+
+[languages.bg]
+  languageName = "Български"
+  languageCode = "bg"
+  weight = 2
+
+[[cascade]]
+  [cascade._target]
+    kind = "section"
+    path = "/paintings"
+  [cascade.build]
+    render = "never"
+
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

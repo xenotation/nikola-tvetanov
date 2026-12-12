@@ -1,0 +1,52 @@
+{{- $p := .page -}}
+{{- $cfg := site.Data.settings -}}
+{{- $bio := site.GetPage "/info" -}}
+{{- $person := printf "%s#artist" site.BaseURL -}}
+{{- $who := dict "@id" $person -}}
+{{- $artist := dict "@type" "Person" "@id" $person "name" $bio.Title "jobTitle" $bio.Params.role "url" $bio.Permalink -}}
+{{- $links := slice -}}
+{{- with $cfg.website }}{{ $links = $links | append . }}{{ end -}}
+{{- with $cfg.instagram }}{{ $links = $links | append (printf "https://www.instagram.com/%s/" .) }}{{ end -}}
+{{- if $links }}{{ $artist = merge $artist (dict "sameAs" $links) }}{{ end -}}
+{{- $siteID := printf "%s#website" site.BaseURL -}}
+{{- $website := dict "@type" "WebSite" "@id" $siteID "url" site.BaseURL "name" $cfg.wordmark "author" $who "inLanguage" (slice "en" "bg") -}}
+{{- $graph := slice $website $artist -}}
+{{- $pageType := "WebPage" -}}
+{{- $entity := $who -}}
+{{- if or $p.IsHome $p.IsSection -}}
+  {{- $pageType = "CollectionPage" -}}
+  {{- $items := slice -}}
+  {{- $pages := where site.RegularPages "Section" "paintings" -}}
+  {{- if $p.IsSection }}{{ $pages = ($p.Pages.ByParam "start").Reverse }}{{ end -}}
+  {{- range $pages.GroupByParam "year" "desc" -}}
+    {{- range .Pages.ByWeight -}}
+      {{- if or $p.IsHome .Params.start -}}
+        {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "url" .Permalink "name" .Title) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entity = dict "@type" "ItemList" "itemListElement" $items -}}
+{{- else if eq $p.Section "paintings" -}}
+  {{- $image := dict "@type" "ImageObject" "contentUrl" .image "caption" $p.Params.alt "creator" $who -}}
+  {{- $entity = dict "@type" "VisualArtwork" "@id" (printf "%s#artwork" $p.Permalink) "url" $p.Permalink "name" $p.Title "image" $image "creator" $who "artform" (T "work") "artMedium" $p.Params.medium "dateCreated" (string $p.Params.year) "size" $p.Params.size -}}
+{{- else if eq $p.Section "exhibitions" -}}
+  {{- $entity = dict "@type" "CreativeWorkSeries" "name" $p.Title "creator" $who "url" $p.Permalink -}}
+  {{- if $p.Params.start -}}
+    {{- $entity = dict "@type" "ExhibitionEvent" "name" $p.Title "startDate" $p.Params.start "url" $p.Permalink -}}
+    {{- with $p.Params.end }}{{ $entity = merge $entity (dict "endDate" .) }}{{ end -}}
+    {{- with $p.Params.venue }}{{ $entity = merge $entity (dict "location" (dict "@type" "Place" "name" .)) }}{{ end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $pageType = "ProfilePage" -}}
+{{- end -}}
+{{- $page := dict "@type" $pageType "@id" (printf "%s#page" $p.Permalink) "url" $p.Permalink "name" .title "description" .description "inLanguage" $p.Lang "isPartOf" (dict "@id" $siteID) "mainEntity" $entity -}}
+{{- with .image }}{{ $page = merge $page (dict "image" .) }}{{ end -}}
+{{- if not $p.IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (T "paintings") "item" site.Home.Permalink) -}}
+  {{- if and $p.IsPage (eq $p.Section "exhibitions") -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" (T "exhibitions") "item" $p.Parent.Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add 1 (len $crumbs)) "name" .label "item" $p.Permalink) -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@type" "BreadcrumbList" "itemListElement" $crumbs)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" ($graph | append $page) | jsonify | safeJS }}</script>

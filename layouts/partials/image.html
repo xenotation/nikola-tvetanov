@@ -1,0 +1,8 @@
+{{- $image := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- if not $image }}{{ errorf "Missing artwork file: %s" .src }}{{ end -}}
+{{- $small := $image -}}
+{{- if gt $image.Width .width -}}
+  {{- $small = $image.Resize (printf "%dx jpg q88" .width) -}}
+{{- end -}}
+<img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}"
+     alt="{{ .alt }}" loading="{{ if .eager }}eager{{ else }}lazy{{ end }}" decoding="async">

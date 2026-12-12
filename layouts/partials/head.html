@@ -1,0 +1,73 @@
+{{- $cfg := site.Data.settings -}}
+{{- $artist := site.GetPage "/info" -}}
+{{- $label := .Title -}}
+{{- $desc := $artist.Params.home_description | default (T "description") -}}
+{{- $url := $cfg.share_image -}}
+{{- $alt := $artist.Params.share_alt | default $artist.Title -}}
+{{- if .IsHome -}}
+  {{- $label = T "paintings" -}}
+{{- else if eq .Kind "404" -}}
+  {{- $label = T "notFound" -}}
+{{- else if .IsSection -}}
+  {{- $label = T "exhibitions" -}}
+  {{- $desc = $artist.Params.shows_description | default (T "showsDescription") -}}
+{{- else if eq .Section "paintings" -}}
+  {{- $label = printf "%s (%v)" .Title .Params.year -}}
+  {{- $desc = printf "%s — %s. %s" $artist.Title (partial "caption.html" .) .Params.alt -}}
+  {{- $url = .Params.image -}}
+  {{- $alt = .Params.alt -}}
+{{- else if eq .Section "exhibitions" -}}
+  {{- $desc = printf "%s — %s, %s. %s" .Title $artist.Title (partial "dates.html" .) (.Params.venue | default "") -}}
+  {{- range first 1 (where (where site.RegularPages "Section" "paintings") "Params.project" .File.ContentBaseName).ByWeight -}}
+    {{- $url = .Params.image -}}{{- $alt = .Params.alt -}}
+  {{- end -}}
+{{- else -}}
+  {{- $label = T "info" -}}
+  {{- $desc = T "infoDescription" -}}
+  {{- with $cfg.photo }}{{ $url = . }}{{ $alt = $artist.Params.photo_alt }}{{ end -}}
+{{- end -}}
+{{- with .Params.description }}{{ $desc = . }}{{ end -}}
+{{- $title := printf "%s — %s" $label $artist.Title -}}
+{{- if .IsHome }}{{ $title = printf "%s — %s" $artist.Title $label }}{{ end -}}
+{{- $locale := dict "en" "en_GB" "bg" "bg_BG" -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $artist.Title }}">
+{{ if or (eq .Kind "404") (not $cfg.indexable) $cfg.sample }}
+<meta name="robots" content="noindex,follow">
+{{ else }}
+<meta name="robots" content="index,follow,max-image-preview:large">
+{{ end }}
+{{ with $cfg.verification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+{{ if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{ if eq .Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
+{{ end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if eq . $artist }}profile{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ $artist.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:locale" content="{{ index $locale .Lang }}">
+{{ range .Translations }}<meta property="og:locale:alternate" content="{{ index $locale .Lang }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{ $image := "" }}
+{{ with $url }}
+  {{ $source := resources.Get (strings.TrimPrefix "/" .) }}
+  {{ $image = $source.Permalink }}
+  {{ $card := $source.Fit "1200x1200 jpg q88" }}
+  <meta property="og:image" content="{{ $card.Permalink }}">
+  <meta property="og:image:width" content="{{ $card.Width }}">
+  <meta property="og:image:height" content="{{ $card.Height }}">
+  <meta property="og:image:alt" content="{{ $alt }}">
+  <meta name="twitter:image" content="{{ $card.Permalink }}">
+  <meta name="twitter:image:alt" content="{{ $alt }}">
+{{ end }}
+{{ partial "schema.html" (dict "page" . "title" $title "description" $desc "image" $image "label" $label) }}
+{{ end }}

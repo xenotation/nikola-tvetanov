@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $works := where site.RegularPages "Section" "paintings" }}
+<section class="shows">
+  <h1>{{ T "exhibitions" }}</h1>
+  <div class="show-list">
+    {{ range (where .Pages "Params.start" "ne" nil).ByParam "start" | collections.Reverse }}
+    {{ if .Params.start }}
+      <a href="{{ .RelPermalink }}" class="show-row">
+        <time>{{ .Params.year }}</time>
+        <i>{{ .Title }}</i>
+        <span>{{ .Params.venue }}</span>
+        <span>{{ time.Format "02 Jan" .Params.start }}{{ with .Params.end }} – {{ time.Format "02 Jan" . }}{{ end }}</span>
+      </a>
+      <div class="scatter" aria-hidden="true">
+        {{ range first 4 (where $works "Params.project" .File.ContentBaseName).ByWeight }}
+          {{ partial "image.html" (dict "src" .Params.image "width" 480 "alt" "") }}
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
