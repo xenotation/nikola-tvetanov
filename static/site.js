@@ -62,25 +62,37 @@ if (catalog) {
   addEventListener('hashchange', trackYear)
 }
 
+const gallery = document.querySelector('.show-gallery')
 const figures = [...document.querySelectorAll('figure[data-name]')]
 const thumbs = [...document.querySelectorAll('.strip a')]
-let current
+const switcher = gallery?.querySelector('.gallery-controls button')
+let current = 0
 
 function selectWork() {
   document.querySelectorAll('.languages a').forEach(a => a.hash = location.hash)
-  if (!figures.length) return
-  current = Math.max(0, figures.findIndex(f => encodeURIComponent(f.dataset.name) === location.hash.slice(1)))
-  figures.forEach((f,i) => f.hidden = i !== current)
+  if (!gallery) return
+  const index = figures.findIndex(f => encodeURIComponent(f.dataset.name) === location.hash.slice(1))
+  if (index >= 0 || !location.hash) current = Math.max(0, index)
+  const all = gallery.classList.contains('overview')
+  figures.forEach((f,i) => f.hidden = !all && i !== current)
   thumbs.forEach((a,i) => i === current ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'))
+  if (switcher) gallery.querySelector('.position span').textContent = current + 1
 }
 function moveTo(index) {
   history.replaceState(null, '', thumbs[index].hash)
   selectWork()
 }
+if (switcher) switcher.onclick = () => {
+  const all = gallery.classList.toggle('overview')
+  switcher.setAttribute('aria-pressed', all)
+  switcher.textContent = all ? switcher.dataset.single : switcher.dataset.all
+  selectWork()
+  if (gallery.getBoundingClientRect().top < 0) gallery.scrollIntoView({block:'start'})
+}
 selectWork()
 addEventListener('hashchange', selectWork)
 addEventListener('keydown', e => {
-  if (!thumbs.length || document.querySelector('.pswp') || e.altKey || e.ctrlKey || e.metaKey) return
+  if (!thumbs.length || document.querySelector('.pswp, .overview') || e.altKey || e.ctrlKey || e.metaKey) return
   const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0
   if (step) {
     moveTo((current + step + thumbs.length) % thumbs.length)

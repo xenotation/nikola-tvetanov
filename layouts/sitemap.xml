@@ -5,6 +5,7 @@
     <loc>{{ .Permalink }}</loc>
     {{ range .AllTranslations }}<xhtml:link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}"/>{{ end }}
     {{ with .Params.image }}<image:image><image:loc>{{ strings.TrimPrefix "/" . | absURL }}</image:loc></image:image>{{ end }}
+    {{ range (index .AllTranslations 0).Params.gallery }}<image:image><image:loc>{{ strings.TrimPrefix "/" .image | absURL }}</image:loc></image:image>{{ end }}
   </url>
   {{ end }}{{ end }}
 </urlset>

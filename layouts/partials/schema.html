@@ -34,8 +34,23 @@
   {{- if $p.Params.start -}}
     {{- $entity = dict "@type" "ExhibitionEvent" "name" $p.Title "startDate" $p.Params.start "url" $p.Permalink -}}
     {{- with $p.Params.end }}{{ $entity = merge $entity (dict "endDate" .) }}{{ end -}}
-    {{- with $p.Params.venue }}{{ $entity = merge $entity (dict "location" (dict "@type" "Place" "name" .)) }}{{ end -}}
+    {{- with partial "place.html" $p -}}
+      {{- $address := dict "@type" "PostalAddress" -}}
+      {{- with $p.Params.city }}{{ $address = merge $address (dict "addressLocality" .) }}{{ end -}}
+      {{- with $p.Params.country }}{{ $address = merge $address (dict "addressCountry" .) }}{{ end -}}
+      {{- with $p.Params.address }}{{ $address = merge $address (dict "streetAddress" .) }}{{ end -}}
+      {{- $place := dict "@type" "Place" "name" ($p.Params.venue | default .) -}}
+      {{- if gt (len $address) 1 }}{{ $place = merge $place (dict "address" $address) }}{{ end -}}
+      {{- with $p.Params.venue_url }}{{ $place = merge $place (dict "url" .) }}{{ end -}}
+      {{- $entity = merge $entity (dict "location" $place) -}}
+    {{- end -}}
   {{- end -}}
+  {{- $images := slice -}}
+  {{- range partial "gallery.html" $p -}}
+    {{- $images = $images | append (dict "@type" "ImageObject" "contentUrl" (strings.TrimPrefix "/" .image | absURL) "caption" .caption "description" .alt) -}}
+  {{- end -}}
+  {{- if $images }}{{ $entity = merge $entity (dict "image" $images) }}{{ end -}}
+  {{- $entity = merge $entity (dict "description" .description) -}}
 {{- else -}}
   {{- $pageType = "ProfilePage" -}}
 {{- end -}}

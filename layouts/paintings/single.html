@@ -1,1 +1,28 @@
-{{ define "main" }}{{ partial "viewer.html" . }}{{ end }}
+{{ define "main" }}
+{{ $show := false }}
+{{ with .Params.project }}{{ $show = site.GetPage (printf "/exhibitions/%s" .) }}{{ end }}
+<nav class="crumbs" aria-label="{{ T "crumbs" }}">
+  <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
+  <a href="{{ site.Home.RelPermalink }}#y{{ .Params.year }}">{{ .Params.year }}</a>
+  {{ with $show }}<a href="{{ partial "link.html" $ }}">{{ .Title }}</a>{{ end }}
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+<article class="viewer lightbox">
+  <figure>
+    {{ partial "zoom.html" (dict "src" .Params.image "class" "canvas" "alt" .Params.alt "caption" (partial "caption.html" .) "eager" true) }}
+    <figcaption>
+      <h1>{{ .Title }} <small>({{ .Params.year }})</small></h1>
+      <p>{{ .Params.medium }}<br>{{ .Params.size }}</p>
+      {{ .Content }}
+      {{ with $show }}
+        <div class="show-note">
+          {{ if .Params.start }}<a href="{{ .Parent.RelPermalink }}">{{ T "exhibition" }}</a>{{ else }}{{ T "series" }}{{ end }}
+          <h2><a href="{{ partial "link.html" $ }}" class="bracket">{{ .Title }}</a></h2>
+          {{ with partial "place.html" . }}{{ . }}<br>{{ end }}
+          {{ partial "dates.html" . }}
+        </div>
+      {{ end }}
+    </figcaption>
+  </figure>
+</article>
+{{ end }}

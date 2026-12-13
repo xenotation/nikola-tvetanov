@@ -28,7 +28,8 @@
         <h2><span>{{ .Key }}</span>
           {{ if and $project (eq (len (where .Pages "Params.project" $project)) (len .Pages)) }}
             {{ with site.GetPage (printf "/exhibitions/%s" $project) }}
-              <a class="bracket" href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{ $label := .Params.short_title | default .Title }}
+              <a class="bracket{{ if gt (strings.RuneCount $label) 18 }} wide{{ end }}" href="{{ .RelPermalink }}">{{ $label }}</a>
             {{ end }}
           {{ end }}
         </h2>
@@ -40,7 +41,7 @@
                 <span class="caption">
                   <strong>{{ .Title }} <span>({{ .Params.year }})</span></strong>
                   <span>{{ .Params.medium }}</span><span>{{ .Params.size }}</span>
-                  {{ with .Params.project }}{{ with site.GetPage (printf "/exhibitions/%s" .) }}<span>{{ .Title }}</span>{{ end }}{{ end }}
+                  {{ with .Params.project }}{{ with site.GetPage (printf "/exhibitions/%s" .) }}<span>{{ .Params.short_title | default .Title }}</span>{{ end }}{{ end }}
                 </span>
               </a>
               {{ partial "zoom.html" (dict "src" .Params.image "class" "quick" "alt" .Params.alt "caption" (partial "caption.html" .)) }}

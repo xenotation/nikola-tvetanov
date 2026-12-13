@@ -1,5 +1,11 @@
-{{- with .Params.start -}}
-  {{ time.Format "02 January" . }}{{ with $.Params.end }} – {{ time.Format "02 January" . }}{{ end }} {{ $.Params.year }}
+{{- if .Params.start -}}
+  {{- $end := .Params.end -}}
+  {{- $format := "02 January" -}}
+  {{- if or (not $end) (ne (time.Format "2006" .Params.start) (time.Format "2006" $end)) -}}
+    {{- $format = "02 January 2006" -}}
+  {{- end -}}
+  {{- time.Format $format .Params.start -}}
+  {{- with $end }} – {{ time.Format "02 January 2006" . }}{{ end -}}
 {{- else -}}
-  {{ .Params.year }}
+  {{- .Params.year -}}
 {{- end -}}

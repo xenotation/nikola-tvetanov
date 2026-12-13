@@ -20,6 +20,16 @@ Open [Decap](http://localhost:1313/admin/) and [the site](http://localhost:1313/
 - **Artist and settings** contains the two profiles and their search descriptions. **Site settings** controls the wordmark, lettering, default theme, grid or list view, accent colour, contacts, sharing and profile images, site verification and indexing. Visitors’ theme and layout choices take precedence over the defaults.
 - Interface translations live in `i18n/`. Keep matching filenames before the language suffix on both sides, for example `red-collar.en.md` and `red-collar.bg.md`.
 
+## Exhibition pages
+
+In **Series and exhibitions**, enter both complete titles. Choose a short, unique URL key such as `after-hours` and keep it stable after publication. An optional **Short gallery label** keeps the painting index compact.
+
+- Enter the venue, city, country, optional address and link. Add the curator names and one entry for each collaborator and role. Empty fields disappear from the page.
+- In the English panel, use **Exhibition images** for installation views and details. Reorder them here for both languages. Provide descriptions in both languages and optional captions and photo credits. Linked paintings follow these views automatically.
+- The page supports a single-image viewer, a thumbnail strip, an overview and a lightbox. Works can still be linked directly using the exhibition URL and a painting fragment such as `#hounds`.
+- Enter the main exhibition text, optional heading and byline in each language. Use **Additional texts** for separate essays or statements, each with its own heading, optional author and full Markdown body. Use subheadings inside the body.
+- The After Hours exhibition, credited names, texts and generated installation views are demonstration material.
+
 ## Publishing
 
 Pushing to main builds and tests the demo, then deploys it to GitHub Pages through Actions. To reproduce it on Linux with Hugo, zip, curl and Python 3, run

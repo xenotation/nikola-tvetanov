@@ -49,16 +49,62 @@ collections:
     folder: content/exhibitions
     create: true
     i18n: true
+    slug: "{{fields.url_key}}"
     summary: "{{fields.year}} — {{title}}"
     sortable_fields: [year, title]
     fields:
       - {label: Title, name: title, widget: string, i18n: true}
+      - {label: Short gallery label, name: short_title, widget: string, required: false, i18n: true, hint: "Optional compact title for the painting index. The exhibition list and detail page keep the complete title."}
+      - {label: URL key, name: url_key, widget: string, i18n: duplicate, pattern: ['^[a-z0-9][a-z0-9-]{0,69}$', 'Use up to 70 lowercase Latin letters, numbers or hyphens.'], hint: "Short permanent address, e.g. after-hours. Keep it unchanged once saved."}
       - {label: Year, name: year, widget: number, value_type: int, min: 1000, max: 9999, i18n: duplicate}
-      - {label: Venue and city, name: venue, widget: string, required: false, i18n: true}
       - {label: Opening, name: start, widget: datetime, format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Leave both dates empty for a series.", i18n: duplicate}
       - {label: Closing, name: end, widget: datetime, format: "YYYY-MM-DD", time_format: false, default: "", required: false, i18n: duplicate}
+      - {label: Venue, name: venue, widget: string, required: false, i18n: true}
+      - {label: City, name: city, widget: string, required: false, i18n: true}
+      - {label: Country, name: country, widget: string, required: false, i18n: true}
+      - {label: Street address, name: address, widget: string, required: false, i18n: true}
+      - {label: Venue or map link, name: venue_url, widget: string, required: false, i18n: duplicate, pattern: ['^https://', 'Include https://']}
+      - {label: Curator or curators, name: curator, widget: string, required: false, i18n: true}
+      - label: Collaborators
+        name: collaborators
+        widget: list
+        i18n: true
+        required: false
+        collapsed: true
+        summary: "{{fields.name}}"
+        fields:
+          - {label: Name or collective, name: name, widget: string, i18n: true}
+          - {label: Role, name: role, widget: string, required: false, i18n: true}
+      - label: Exhibition images
+        name: gallery
+        widget: list
+        i18n: false
+        required: false
+        collapsed: true
+        summary: "{{fields.caption_en}}"
+        hint: "Manage shared images in the EN panel. The order and credits apply to both languages. Linked paintings appear automatically after these images."
+        fields:
+          - {label: Image, name: image, widget: image, choose_url: false}
+          - {label: English image description, name: alt_en, widget: string}
+          - {label: Описание на изображението, name: alt_bg, widget: string}
+          - {label: English caption, name: caption_en, widget: string, required: false}
+          - {label: Надпис на български, name: caption_bg, widget: string, required: false}
+          - {label: Photo credit, name: credit, widget: string, required: false}
+      - {label: Main text heading, name: text_title, widget: string, required: false, i18n: true}
+      - {label: Text by, name: author, widget: string, required: false, i18n: true}
+      - {label: Exhibition text, name: body, widget: markdown, required: false, i18n: true}
+      - label: Additional texts
+        name: texts
+        widget: list
+        i18n: true
+        required: false
+        collapsed: true
+        summary: "{{fields.heading}}"
+        fields:
+          - {label: Heading, name: heading, widget: string, i18n: true}
+          - {label: Author, name: author, widget: string, required: false, i18n: true}
+          - {label: Full text, name: text, widget: markdown, i18n: true}
       - {label: SEO description, name: description, widget: text, required: false, i18n: true}
-      - {label: Text, name: body, widget: markdown, required: false, i18n: true}
 
   - name: profile
     label: Artist and settings

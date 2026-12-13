@@ -77,10 +77,26 @@ for path in root.rglob('index.html'):
     if page.schema['@type'] != 'CollectionPage':
         assert page.schema['breadcrumb']['itemListElement'][-1]['item'] == url, url
 
+# A documentation gallery may contain its own photos, related paintings or both.
+def gallery(page):
+    return [a for a in page.tags.get('a', []) if 'data-pswp-width' in a]
+
+
 links = 0
 for url, page in pages.items():
     for alt in page.alts.values():
         assert pages[alt].alts == page.alts, url
+    if '/exhibitions/' in url and not url.endswith('/exhibitions/'):
+        slides = gallery(page)
+        keys = [f['data-name'] for f in page.tags.get('figure', []) if 'data-name' in f]
+        assert len(slides) == len(keys) == len(set(keys)), url
+        assert [a['href'] for a in slides] == [a['href'] for a in gallery(pages[page.alts['en']])], url
+        if len(slides) > 1:
+            assert all(('#'+key) in page.links for key in keys), url
+        schema_images = page.schema['mainEntity'].get('image', [])
+        assert [v['contentUrl'] for v in schema_images] == [urljoin(url, a['href']) for a in slides], url
+        assert all(v['description'] and v['caption'] for v in schema_images), url
+        assert ('#texts' in page.links) == ('texts' in page.ids), url
     for href in page.links:
         target = urljoin(url, href)
         if urlsplit(target).netloc != urlsplit(base).netloc or target.startswith('mailto:'):
@@ -99,6 +115,12 @@ for sitemap in sitemaps:
         url = row.findtext(maps+'loc')
         assert url in pages and url not in seen, url
         seen.add(url)
+        if '/exhibitions/' in url and not url.endswith('/exhibitions/'):
+            photos = [v.text for v in row.iter(images+'loc')]
+            assert photos == [urljoin(url, a['href']) for a in gallery(pages[url])[:len(photos)]], url
+            for photo in photos:
+                local(photo)
+                count += 1
         if '/paintings/' in url:
             image = row.findtext(images+'image/'+images+'loc')
             assert image == pages[url].schema['mainEntity']['image']['contentUrl'], url
@@ -110,4 +132,7 @@ for path in ('404.html', 'bg/404.html', 'admin/index.html'):
     assert 'noindex' in Page(root / path).meta['robots']
 for font in re.findall(r'url\((fonts/.*?)\)', (root / 'style.css').read_text()):
     local(base+font)
+config = (root / 'admin/config.yml').read_text()
+assert not re.search(r'widget: list\s+i18n: duplicate', config)
+assert all('name: '+key in config for key in ['gallery', 'curator', 'collaborators', 'texts', 'url_key'])
 print(f'Passed {len(pages)} pages, {links} links and assets, {count} image records, both sitemaps and error pages.')

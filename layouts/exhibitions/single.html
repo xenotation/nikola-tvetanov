@@ -1,1 +1,49 @@
-{{ define "main" }}{{ partial "viewer.html" . }}{{ end }}
+{{ define "main" }}
+{{ $gallery := partial "gallery.html" . }}
+<nav class="crumbs" aria-label="{{ T "crumbs" }}">
+  <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
+  <a href="{{ .Parent.RelPermalink }}">{{ T "exhibitions" }}</a>
+  <span aria-current="page">{{ .Params.year }}</span>
+</nav>
+<article class="exhibit{{ if not $gallery }} text-only{{ end }}">
+  <header class="exhibit-title">
+    <p>{{ partial "dates.html" . }}</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ if $gallery }}{{ partial "viewer.html" $gallery }}{{ end }}
+  <div class="exhibit-details">
+    <dl>
+      {{ with partial "place.html" . }}
+        <dt>{{ T "place" }}</dt>
+        <dd>{{ if $.Params.venue_url }}<a href="{{ $.Params.venue_url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}
+          {{ with $.Params.address }}<div>{{ . }}</div>{{ end }}
+        </dd>
+      {{ else }}
+        {{ with .Params.address }}<dt>{{ T "place" }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ end }}
+      {{ with .Params.curator }}<dt>{{ T "curator" }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.collaborators }}
+        <dt>{{ T "collaborators" }}</dt>
+        <dd>{{ range . }}<div>{{ .name }}{{ with .role }} <span>· {{ . }}</span>{{ end }}</div>{{ end }}</dd>
+      {{ end }}
+    </dl>
+    {{ if or .Content .Params.texts }}<a href="#texts" class="bracket">{{ T "readText" }}</a>{{ end }}
+  </div>
+  {{ if or .Content .Params.texts }}
+    <div class="reading" id="texts">
+      {{ with .Content }}
+        <section>
+          <header><h2>{{ $.Params.text_title | default (T "exhibitionText") }}</h2>{{ with $.Params.author }}<p>{{ . }}</p>{{ end }}</header>
+          <div class="essay">{{ . }}</div>
+        </section>
+      {{ end }}
+      {{ range .Params.texts }}
+        <section>
+          <header><h2>{{ .heading }}</h2>{{ with .author }}<p>{{ . }}</p>{{ end }}</header>
+          <div class="essay">{{ $.RenderString (dict "display" "block") .text }}</div>
+        </section>
+      {{ end }}
+    </div>
+  {{ end }}
+</article>
+{{ end }}

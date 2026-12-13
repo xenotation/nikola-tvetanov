@@ -58,3 +58,19 @@ showsDescription:
   other: Selected exhibitions by Nikola Tvetanov with dates, venues and the paintings in each show.
 infoDescription:
   other: About Nikola Tvetanov, painter. Browse the artist’s work and exhibition archive.
+place:
+  other: Venue
+curator:
+  other: Curated by
+collaborators:
+  other: Collaborators
+readText:
+  other: Read texts
+exhibitionText:
+  other: Exhibition text
+installation:
+  other: Installation view
+allImages:
+  other: All images
+singleImage:
+  other: Single image

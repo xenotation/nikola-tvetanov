@@ -14,7 +14,7 @@ async function startEditor() {
     const name = path.split('/').pop()
     if (path.startsWith('content/') || path.startsWith('data/')) {
       const folder = window.repoFiles[path.slice(0, path.lastIndexOf('/'))]
-      folder[name] = {path, content: fflate.strFromU8(bytes).replaceAll(' /images/', ' ' + media)}
+      folder[name] = {path, content: fflate.strFromU8(bytes).replace(/(^|[\s'"(])\/images\//gm, '$1' + media)}
     } else if (path.startsWith('static/images/')) {
       const fileObj = new File([bytes], name, {type: 'image/' + name.split('.').pop().replace(/^jpg$/, 'jpeg')})
       images[name] = {path, content: {path, fileObj, toString: () => new URL('../images/' + name, location.href).href}}

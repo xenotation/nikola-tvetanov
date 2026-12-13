@@ -4,16 +4,18 @@
   <h1>{{ T "exhibitions" }}</h1>
   <div class="show-list">
     {{ range (where .Pages "Params.start" "ne" nil).ByParam "start" | collections.Reverse }}
-    {{ if .Params.start }}
+    {{ if .Params.start }}{{ $year := time.Format "2006" .Params.start }}
       <a href="{{ .RelPermalink }}" class="show-row">
         <time>{{ .Params.year }}</time>
         <i>{{ .Title }}</i>
-        <span>{{ .Params.venue }}</span>
-        <span>{{ time.Format "02 Jan" .Params.start }}{{ with .Params.end }} – {{ time.Format "02 Jan" . }}{{ end }}</span>
+        <span>{{ partial "place.html" . }}</span>
+        <span>{{ time.Format "02 Jan" .Params.start }}{{ with .Params.end }} – {{ time.Format "02 Jan" . }}{{ if ne (time.Format "2006" .) $year }} {{ time.Format "2006" . }}{{ end }}{{ end }}</span>
       </a>
       <div class="scatter" aria-hidden="true">
         {{ range first 4 (where $works "Params.project" .File.ContentBaseName).ByWeight }}
           {{ partial "image.html" (dict "src" .Params.image "width" 480 "alt" "") }}
+        {{ else }}
+          {{ range first 4 ((index .AllTranslations 0).Params.gallery | default slice) }}{{ partial "image.html" (dict "src" .image "width" 480 "alt" "") }}{{ end }}
         {{ end }}
       </div>
     {{ end }}

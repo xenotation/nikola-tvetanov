@@ -58,3 +58,19 @@ showsDescription:
   other: Избрани изложби на Никола Цветанов с дати, места и включени творби.
 infoDescription:
   other: За художника Никола Цветанов. Разгледайте неговите картини и архив на изложбите.
+place:
+  other: Място
+curator:
+  other: Куратор
+collaborators:
+  other: Сътрудници
+readText:
+  other: Към текстовете
+exhibitionText:
+  other: Текст към изложбата
+installation:
+  other: Изглед от изложбата
+allImages:
+  other: Всички изображения
+singleImage:
+  other: Едно изображение

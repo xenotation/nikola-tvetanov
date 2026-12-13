@@ -17,9 +17,9 @@
   {{- $url = .Params.image -}}
   {{- $alt = .Params.alt -}}
 {{- else if eq .Section "exhibitions" -}}
-  {{- $desc = printf "%s — %s, %s. %s" .Title $artist.Title (partial "dates.html" .) (.Params.venue | default "") -}}
-  {{- range first 1 (where (where site.RegularPages "Section" "paintings") "Params.project" .File.ContentBaseName).ByWeight -}}
-    {{- $url = .Params.image -}}{{- $alt = .Params.alt -}}
+  {{- $desc = printf "%s — %s, %s. %s" .Title $artist.Title (partial "dates.html" .) (partial "place.html" .) -}}
+  {{- range first 1 (partial "gallery.html" .) -}}
+    {{- $url = .image -}}{{- $alt = .alt -}}
   {{- end -}}
 {{- else -}}
   {{- $label = T "info" -}}
