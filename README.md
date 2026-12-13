@@ -57,4 +57,4 @@ Replace the sample content and remove unused sample images before launch. Turn o
 
 ## Credits
 
-The site serves EB Garamond, IBM Plex Mono, UnifrakturCook and PhotoSwipe locally. Licenses are bundled alongside them. The demo build checks the Decap CMS and fflate downloads against pinned SHA-256 values.
+The site serves EB Garamond, IBM Plex Mono, Unbounded Light, UnifrakturCook and PhotoSwipe locally. Licenses are bundled alongside them. The demo build checks the Decap CMS and fflate downloads against pinned SHA-256 values.

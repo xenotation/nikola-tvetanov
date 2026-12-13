@@ -7,7 +7,9 @@
 <head>
   {{ partial "head.html" . }}
   <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
-  {{- if ne $cfg.lettering "serif" }}
+  {{- if eq $cfg.lettering "unbounded" }}
+    <link rel="preload" as="font" href="{{ "fonts/Unbounded-Light.woff2" | relURL }}" type="font/woff2" crossorigin>
+  {{- else if ne $cfg.lettering "serif" }}
     <link rel="preload" as="font" href="{{ "fonts/Fraktur.woff2" | relURL }}" type="font/woff2" crossorigin>
   {{- end }}
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
@@ -31,8 +33,8 @@
 <body id="top" data-zoom="{{ T "zoom" }}" data-close="{{ T "close" }}"
       data-next="{{ T "next" }}" data-prev="{{ T "prev" }}" data-error="{{ T "error" }}">
   <header class="mast">
-    <a class="name {{ $cfg.lettering }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ $artist.Title }}" lang="en">
-      {{ $cfg.wordmark }}
+    <a class="name {{ $cfg.lettering }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ $artist.Title }}">
+      {{ if eq .Lang "bg" }}{{ $cfg.wordmark_bg | default $artist.Title }}{{ else }}{{ $cfg.wordmark }}{{ end }}
     </a>
     <nav aria-label="{{ T "nav" }}" class="menu">
       <a class="bracket" href="{{ site.Home.RelPermalink }}"

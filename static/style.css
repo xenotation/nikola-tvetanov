@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Unbounded;
+  src: url(fonts/Unbounded-Light.woff2) format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
 /* Self-hosted type */
 @font-face {
   font-family: Fraktur;

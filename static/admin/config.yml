@@ -114,7 +114,8 @@ collections:
         file: data/settings.yml
         fields:
           - {label: Wordmark, name: wordmark, widget: string}
-          - {label: Lettering, name: lettering, widget: select, options: [outline, solid, serif]}
+          - {label: Bulgarian wordmark, name: wordmark_bg, widget: string}
+          - {label: Lettering, name: lettering, widget: select, options: [unbounded, outline, solid, serif]}
           - {label: Default background, name: theme, widget: select, options: [auto, light, dark]}
           - {label: Homepage design, name: design, widget: select, options: [archive, wall, diptych, register]}
           - {label: Show design switcher, name: switcher, widget: boolean, default: true}

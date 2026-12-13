@@ -1,5 +1,6 @@
 wordmark: Nikola Tvetanov
-lettering: outline
+wordmark_bg: Никола Цветанов
+lettering: unbounded
 theme: auto
 design: archive
 switcher: true
