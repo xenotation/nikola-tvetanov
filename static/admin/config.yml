@@ -25,7 +25,7 @@ collections:
     fields:
       - {label: Title, name: title, widget: string, i18n: true}
       - {label: Year, name: year, widget: number, value_type: int, min: 1000, max: 9999, i18n: duplicate}
-      - {label: Image, name: image, widget: image, choose_url: false, i18n: duplicate}
+      - {label: Image, name: image, widget: image, hint: "Maximum 1.5 MB per image.", choose_url: false, i18n: duplicate}
       - {label: Image description, name: alt, widget: string, i18n: true}
       - {label: Technique, name: medium, widget: string, i18n: true}
       - {label: Dimensions, name: size, widget: string, hint: "Height × width in cm", i18n: true}
@@ -84,7 +84,7 @@ collections:
         summary: "{{fields.caption_en}}"
         hint: "Manage shared images in the EN panel. The order and credits apply to both languages. Linked paintings appear automatically after these images."
         fields:
-          - {label: Image, name: image, widget: image, choose_url: false}
+          - {label: Image, name: image, widget: image, hint: "Maximum 1.5 MB per image.", choose_url: false}
           - {label: English image description, name: alt_en, widget: string}
           - {label: Описание на изображението, name: alt_bg, widget: string}
           - {label: English caption, name: caption_en, widget: string, required: false}
@@ -131,8 +131,8 @@ collections:
           - {label: Email, name: email, widget: string, required: false}
           - {label: Instagram username without @, name: instagram, widget: string, required: false}
           - {label: Website, name: website, widget: string, required: false, pattern: ['^https://', 'Include https://']}
-          - {label: Studio image or portrait, name: photo, widget: image, choose_url: false, required: false}
-          - {label: Default social sharing image, name: share_image, widget: image, choose_url: false}
+          - {label: Studio image or portrait, name: photo, widget: image, hint: "Maximum 1.5 MB per image.", choose_url: false, required: false}
+          - {label: Default social sharing image, name: share_image, widget: image, hint: "Maximum 1.5 MB per image.", choose_url: false}
           - {label: Google Search Console verification code, name: verification, widget: string, required: false}
           - {label: Sample content, name: sample, widget: boolean, default: true, hint: "Keep on until all sample records are replaced. This displays the preview notice and disables indexing."}
           - {label: Allow indexing, name: indexable, widget: boolean, default: false, hint: "Enable only for the final site with Sample content off."}
