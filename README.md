@@ -20,11 +20,13 @@ The home page templates are in `layouts/partials/designs/`. Shared styles are in
 
 Artwork uploads are limited to 1.5 MB (1,500,000 bytes) per file. Compress larger originals before uploading.
 
-Sign in at **/admin/** with the preview credentials. If Decap then shows **Login**, select it to enter the local editing session. The hosted preview uses an encrypted project archive. The repository and artworks remain public. This login does not authenticate with GitHub.
+On [Netlify](https://nikola-tvetanov.netlify.app/admin/), use an invited Netlify Identity account. Keep registration invite-only. Git Gateway writes to main and Netlify rebuilds the site. Check the production deploy before closing the editor.
+
+On GitHub Pages only, sign in at **/admin/** with the preview credentials. If Decap then shows **Login**, select it to enter the local editing session. The hosted preview uses an encrypted project archive. The repository and artworks remain public. This login does not authenticate with GitHub.
 
 To rotate the preview credentials, run `node preview/seal.mjs setup ../new-login.txt`, store the resulting login securely outside the repository and commit only the updated `preview/editor-key.json`. Redeploy both previews. Old credentials can still open previous snapshots.
 
-Decap’s **Publish now** saves to the current tab. **Download edited Hugo ZIP** exports the project before you leave or reload. The demo has no GitHub credentials. A repository maintainer can review the exported changes and commit them to main to publish.
+In the GitHub Pages demo, **Publish now** saves to the current tab. **Download edited Hugo ZIP** exports the project before you leave or reload. The demo has no GitHub credentials. A repository maintainer can review the exported changes and commit them to main to publish.
 
 For direct edits on disk, use Hugo 0.145.0 and Node.js 20 or later. From the project root run each command in its own terminal.
 
@@ -57,7 +59,7 @@ sh preview/build.sh https://xenotation.github.io/nikola-tvetanov/
 python3 tests/check.py https://xenotation.github.io/nikola-tvetanov/
 ```
 
-For a standalone production build, use `hugo --cleanDestinationDir --baseURL https://your-domain.example/` and publish `dist/`. This omits the demo editor and downloadable project. Configure authenticated editing on the final host. Netlify uses the encrypted preview build from netlify.toml with its assigned URL. The hosted editor retains ZIP export.
+For a standalone production build, use `hugo --cleanDestinationDir --baseURL https://your-domain.example/` and publish `dist/`. This omits the demo editor and downloadable project. Configure authenticated editing on the final host. Netlify uses the production build in netlify.toml. Connect the main branch and enable invite-only Identity and Git Gateway before using the editor.
 
 Replace the sample content and remove unused sample images before launch. Turn off **Sample content** and enable **Allow indexing** only on the canonical deployment. The sample flag always overrides indexing. Check both profiles and the image descriptions. Submit the production `sitemap.xml` to search engines. Robots directives on a project subpath are carried in page metadata. Only a file at the origin root controls site-wide crawling.
 

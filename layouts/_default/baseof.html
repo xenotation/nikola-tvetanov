@@ -5,6 +5,13 @@
       data-default="{{ $cfg.design }}" data-home="{{ site.Home.RelPermalink }}"
       data-design="{{ block "design" . }}{{ if .IsHome }}{{ site.Data.settings.design }}{{ end }}{{ end }}">
 <head>
+  {{ if and .IsHome (getenv "HUGO_NETLIFY_IDENTITY") }}
+    <script>
+      if (/^#(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+        location.replace("/admin/" + location.hash);
+      }
+    </script>
+  {{ end }}
   {{ partial "head.html" . }}
   <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
   {{- if eq $cfg.lettering "unbounded" }}

@@ -1,7 +1,6 @@
 #!/bin/sh
 # Build the read-only site and editor preview separately from the portable Hugo project.
 set -eu
-python3 tests/media.py
 hugo --printI18nWarnings --panicOnWarning --cleanDestinationDir --baseURL "$1"
 cd dist/admin
 rm -f project.zip

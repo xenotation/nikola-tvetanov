@@ -1,8 +1,9 @@
 [build]
-  command = 'sh preview/build.sh "${URL%/}/" && python3 tests/check.py "${URL%/}/"'
+  command = 'python3 tests/media.py && hugo --cleanDestinationDir --baseURL "${URL%/}/" && python3 tests/check.py "${URL%/}/"'
   publish = "dist"
 
 [build.environment]
+  HUGO_NETLIFY_IDENTITY = "true"
   HUGO_VERSION = "0.145.0"
   NODE_VERSION = "22"
 
