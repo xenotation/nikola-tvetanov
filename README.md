@@ -9,7 +9,7 @@ A bilingual Hugo portfolio with a chronological painting index, exhibition pages
 The archive stays at the main address. Each design reads the same paintings and exhibitions. The language switch keeps the selected design and painting in the viewer.
 
 - [Wall](https://xenotation.github.io/nikola-tvetanov/wall/) hangs works at different sizes around each year and series. Select a painting to visit its exhibition or the plus sign to zoom.
-- [Diptych](https://xenotation.github.io/nikola-tvetanov/diptych/) pairs a canvas with its colours. Select the blurred panel to examine the brushwork. Select the painting for the lightbox. Move between works using the thumbnails, previous and next buttons or keyboard.
+- [Diptych](https://xenotation.github.io/nikola-tvetanov/diptych/) pairs a canvas with a sharp enlarged detail. Move over the detail to pan or select it to zoom further. Select the painting for the lightbox. Move between works using the thumbnails, previous and next buttons or keyboard.
 - [Register](https://xenotation.github.io/nikola-tvetanov/register/) puts a searchable list beside a large preview. Hover or tab through the list. Search by title, medium, dimensions or year. The lightbox follows the filtered set.
 
 In **Artist and settings → Site settings**, select **Homepage design** and optionally **Opening painting in Diptych**. The automatic background is dark for Register and light elsewhere. Turn off **Show design switcher** to remove the comparison links. The other designs remain reachable by URL. The canonical URL for each language stays the same.
@@ -18,7 +18,11 @@ The home page templates are in `layouts/partials/designs/`. Shared styles are in
 
 ## Editing
 
-On the hosted demo choose **Login** if prompted. No credentials are needed. Decap’s **Publish now** saves to the current tab. **Download edited Hugo ZIP** exports the project before you leave or reload. The demo has no GitHub credentials. A repository maintainer can review the exported changes and commit them to main to publish.
+Sign in at **/admin/** with the preview credentials. If Decap then shows **Login**, select it to enter the local editing session. The hosted preview uses an encrypted project archive. The repository and artworks remain public. This login does not authenticate with GitHub.
+
+To rotate the preview credentials, run `node preview/seal.mjs setup ../new-login.txt`, store the resulting login securely outside the repository and commit only the updated `preview/editor-key.json`. Redeploy both previews. Old credentials can still open previous snapshots.
+
+Decap’s **Publish now** saves to the current tab. **Download edited Hugo ZIP** exports the project before you leave or reload. The demo has no GitHub credentials. A repository maintainer can review the exported changes and commit them to main to publish.
 
 For direct edits on disk, use Hugo 0.145.0 and Node.js 20 or later. From the project root run each command in its own terminal.
 
@@ -29,7 +33,7 @@ Open [Decap](http://localhost:1313/admin/) and [the site](http://localhost:1313/
 
 - **Series and exhibitions** stores paired English and Bulgarian files. Add a title in both languages and a year. Enter the opening date to include an exhibition in the index. Leave dates empty for a series.
 - **Paintings** stores separate titles, descriptions, techniques, sizes and notes per language. The image, year, sort order and optional exhibition or series are shared. Use JPEG, PNG or WebP. Smaller order numbers come first. Leave the project blank for a standalone work.
-- **Artist and settings** contains the two profiles and their search descriptions. **Site settings** controls the wordmark, lettering, default theme, grid or list view, accent colour, contacts, sharing and profile images, site verification and indexing. Visitors can override the background per design and switch between grid and list within Archive.
+- **Artist and settings** contains the language profiles. Edit each artist name, menu labels, copyright notice and search descriptions here. The notice accepts `{year}` and `{artist}`. **Site settings** controls lettering, default theme, grid or list view, accent colour, contacts, sharing and profile images, site verification and indexing. Visitors can override the background per design and switch between grid and list within Archive.
 - Interface translations live in `i18n/`. Keep matching filenames before the language suffix on both sides, for example `red-collar.en.md` and `red-collar.bg.md`.
 
 ## Exhibition pages

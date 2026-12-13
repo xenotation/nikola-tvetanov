@@ -1,6 +1,5 @@
 // In preview builds, use Decap's in-memory repository and export the edited Hugo source.
-async function startEditor() {
-  const zip = new Uint8Array(await (await fetch('project.zip')).arrayBuffer())
+async function startEditor(zip) {
   const files = fflate.unzipSync(zip)
   // The hosted demo may run under a GitHub Pages project path.
   const media = new URL('../images/', location.href).pathname
@@ -24,7 +23,7 @@ async function startEditor() {
 
   const bar = document.createElement('div')
   bar.style.cssText = 'position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:10000;background:#131313;color:white;padding:8px 14px;font:14px Arial;max-width:100%;text-align:center'
-  bar.textContent = 'Demo · Login without a password. “Publish now” saves in this tab. Export before reloading. '
+  bar.textContent = 'Preview · “Publish now” saves in this tab. Export before reloading. '
   const button = document.createElement('button')
   button.textContent = 'Download edited Hugo ZIP'
   button.style.cssText = 'cursor:pointer;background:white;border:none;color:black;padding:6px 10px'
@@ -63,4 +62,3 @@ async function startEditor() {
   script.src = 'decap.js'
   document.head.append(script)
 }
-startEditor().catch(() => document.body.append('The editor could not open this project. Reload to try again.'))

@@ -5,11 +5,11 @@
 {{- $url := $cfg.share_image -}}
 {{- $alt := $artist.Params.share_alt | default $artist.Title -}}
 {{- if .IsHome -}}
-  {{- $label = T "paintings" -}}
+  {{- $label = partial "label.html" "paintings" -}}
 {{- else if eq .Kind "404" -}}
   {{- $label = T "notFound" -}}
 {{- else if .IsSection -}}
-  {{- $label = T "exhibitions" -}}
+  {{- $label = partial "label.html" "exhibitions" -}}
   {{- $desc = $artist.Params.shows_description | default (T "showsDescription") -}}
 {{- else if eq .Section "paintings" -}}
   {{- $label = printf "%s (%v)" .Title .Params.year -}}
@@ -22,7 +22,7 @@
     {{- $url = .image -}}{{- $alt = .alt -}}
   {{- end -}}
 {{- else -}}
-  {{- $label = T "info" -}}
+  {{- $label = partial "label.html" "info" -}}
   {{- $desc = T "infoDescription" -}}
   {{- with $cfg.photo }}{{ $url = . }}{{ $alt = $artist.Params.photo_alt }}{{ end -}}
 {{- end -}}

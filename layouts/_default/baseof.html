@@ -34,15 +34,15 @@
       data-next="{{ T "next" }}" data-prev="{{ T "prev" }}" data-error="{{ T "error" }}">
   <header class="mast">
     <a class="name {{ $cfg.lettering }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ $artist.Title }}">
-      {{ if eq .Lang "bg" }}{{ $cfg.wordmark_bg | default $artist.Title }}{{ else }}{{ $cfg.wordmark }}{{ end }}
+      {{ $artist.Title }}
     </a>
     <nav aria-label="{{ T "nav" }}" class="menu">
       <a class="bracket" href="{{ site.Home.RelPermalink }}"
-         {{ if or .IsHome (eq .Section "paintings") }}aria-current="page"{{ end }}>{{ T "paintings" }}</a>
+         {{ if or .IsHome (eq .Section "paintings") }}aria-current="page"{{ end }}>{{ partial "label.html" "paintings" }}</a>
       <a class="bracket" href="{{ (site.GetPage "/exhibitions").RelPermalink }}"
-         {{ if eq .Section "exhibitions" }}aria-current="page"{{ end }}>{{ T "exhibitions" }}</a>
+         {{ if eq .Section "exhibitions" }}aria-current="page"{{ end }}>{{ partial "label.html" "exhibitions" }}</a>
       <a class="bracket" href="{{ $artist.RelPermalink }}"
-         {{ if eq . $artist }}aria-current="page"{{ end }}>{{ T "info" }}</a>
+         {{ if eq . $artist }}aria-current="page"{{ end }}>{{ partial "label.html" "info" }}</a>
     </nav>
     <div class="tools">
       <nav class="languages" aria-label="{{ T "language" }}">
@@ -66,8 +66,14 @@
     {{ block "main" . }}{{ end }}
   </main>
   <footer>
-    <span>{{ $artist.Title }}{{ if $cfg.sample }} · {{ T "preview" }}{{ end }}</span>
-    <a href="#top">{{ T "top" }}</a>
+    {{- $notice := replace $artist.Params.copyright "{artist}" $artist.Title }}
+    <span>{{ replace $notice "{year}" (now.Format "2006") }}</span>
+    <a href="https://newdegeneration.xyz/" rel="author">{{ T "siteCredit" }}</a>
   </footer>
+  <a id="back-top" href="#top" aria-label="{{ T "top" }}" title="{{ T "top" }}" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M5 14l7-7 7 7M12 7v12"/>
+    </svg>
+  </a>
 </body>
 </html>

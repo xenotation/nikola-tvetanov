@@ -1,0 +1,2 @@
+{{- $profile := site.GetPage "/info" -}}
+{{- return (index $profile.Params (printf "label_%s" .) | default (T .)) -}}

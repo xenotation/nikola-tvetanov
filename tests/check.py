@@ -158,4 +158,15 @@ for font in re.findall(r'url\((fonts/.*?)\)', (root / 'style.css').read_text()):
 config = (root / 'admin/config.yml').read_text()
 assert not re.search(r'widget: list\s+i18n: duplicate', config)
 assert all('name: '+key in config for key in ['gallery', 'curator', 'collaborators', 'texts', 'url_key', 'design', 'opening', 'switcher'])
+for url, page in pages.items():
+    assert 'back-top' in page.ids and 'https://newdegeneration.xyz/' in page.links
+    if url.endswith('/register/'):
+        assert all('dimensions' in a['class'] for a in gallery(page))
+for key in ('copyright', 'label_paintings', 'label_exhibitions', 'label_info', *('label_' + d for d in designs)):
+    assert 'name: ' + key in config
+if (root / 'admin/editor.js').exists():
+    assert (root / 'admin/project.bin').stat().st_size > 396
+    assert not (root / 'admin/project.zip').exists()
+    assert 'login' in Page(root / 'admin/index.html').ids
+
 print(f'Passed {len(pages)} pages, {links} links and assets, {count} image records, both sitemaps and error pages.')

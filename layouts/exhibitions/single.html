@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{- $gallery := partial "gallery.html" . }}
 <nav class="crumbs" aria-label="{{ T "crumbs" }}">
-  <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
-  <a href="{{ .Parent.RelPermalink }}">{{ T "exhibitions" }}</a>
+  <a href="{{ site.Home.RelPermalink }}">{{ partial "label.html" "paintings" }}</a>
+  <a href="{{ .Parent.RelPermalink }}">{{ partial "label.html" "exhibitions" }}</a>
   <span aria-current="page">{{ .Params.year }}</span>
 </nav>
 <article class="exhibit{{ if not $gallery }} text-only{{ end }}">

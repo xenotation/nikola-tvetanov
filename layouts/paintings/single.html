@@ -6,7 +6,7 @@
   {{- $archive = printf "%sarchive/" $archive }}
 {{- end }}
 <nav class="crumbs" aria-label="{{ T "crumbs" }}">
-  <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
+  <a href="{{ site.Home.RelPermalink }}">{{ partial "label.html" "paintings" }}</a>
   <a href="{{ $archive }}#y{{ .Params.year }}">{{ .Params.year }}</a>
   {{ with $show }}<a href="{{ partial "link.html" $ }}">{{ .Title }}</a>{{ end }}
   <span aria-current="page">{{ .Title }}</span>

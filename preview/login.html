@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Portfolio editor</title>
+  <link rel="cms-config-url" type="text/yaml" href="config.yml">
+  <style>
+    #login { margin: 15vh auto; width: min(85%, 22rem); font: 16px monospace; }
+    #login input, #login button { display: block; box-sizing: border-box; padding: 12px; width: 100%; margin: 6px 0 20px; font: inherit; border: 1px solid; }
+    #login button { background: #ecff80; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form id="login" method="post">
+    <h1>Portfolio editor</h1>
+    <label>Username<input id="username" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <button disabled>Sign in</button>
+    <p role="alert"></p>
+  </form>
+  <script src="zip.js"></script>
+  <script src="editor.js"></script>
+  <script type="module" src="login.mjs"></script>
+</body>
+</html>

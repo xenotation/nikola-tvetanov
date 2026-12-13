@@ -8,10 +8,9 @@
           <div class="entry">
             <a class="record" href="{{ partial "link.html" . }}">
               <span>{{ .Title }}</span>
-              <small>{{ .Params.size }}</small>
             </a>
             {{ partial "zoom.html" (dict
-              "src" .Params.image "class" "quick" "alt" .Params.alt
+              "src" .Params.image "class" "dimensions" "size" .Params.size "alt" .Params.alt
               "caption" (partial "caption.html" .)
             ) }}
           </div>

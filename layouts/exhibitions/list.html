@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $works := where site.RegularPages "Section" "paintings" }}
 <section class="shows">
-  <h1>{{ T "exhibitions" }}</h1>
+  <h1>{{ partial "label.html" "exhibitions" }}</h1>
   <div class="show-list">
     {{- range (where .Pages "Params.start" "ne" nil).ByParam "start" | collections.Reverse }}
       {{- if .Params.start }}

@@ -10,8 +10,8 @@
     {{ with $cfg.website }}<p><a href="{{ . }}" rel="me noopener">{{ . }}</a></p>{{ end }}
     {{ if $cfg.sample }}<p>{{ T "notice" }}</p>{{ end }}
     <p class="info-links">
-      <a class="bracket" href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
-      <a class="bracket" href="{{ (site.GetPage "/exhibitions").RelPermalink }}">{{ T "exhibitions" }}</a>
+      <a class="bracket" href="{{ site.Home.RelPermalink }}">{{ partial "label.html" "paintings" }}</a>
+      <a class="bracket" href="{{ (site.GetPage "/exhibitions").RelPermalink }}">{{ partial "label.html" "exhibitions" }}</a>
     </p>
   </div>
   {{- with $cfg.photo }}

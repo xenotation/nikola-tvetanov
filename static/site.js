@@ -193,3 +193,9 @@ if (document.querySelector('.zoom')) {
   }))
   lightbox.init()
 }
+
+const backTop = document.querySelector('#back-top')
+const wordmark = document.querySelector('.mast .name')
+new IntersectionObserver(([entry]) => {
+  backTop.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0
+}).observe(wordmark)

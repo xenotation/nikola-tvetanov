@@ -3,8 +3,12 @@
    data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}"
    data-alt="{{ .alt }}" data-caption="{{ .caption }}"
    aria-label="{{ T "open" }} · {{ .caption }}">
-  {{- if ne .class "quick" }}
+  {{- if eq .class "dimensions" }}
+    {{ .size }}
+  {{- else if ne .class "quick" }}
     {{ partial "image.html" (dict "src" .src "width" 1440 "alt" .alt "eager" .eager) }}
   {{- end }}
-  <span class="plus" aria-hidden="true"></span>
+  {{- if ne .class "dimensions" }}
+    <span class="plus" aria-hidden="true"></span>
+  {{- end }}
 </a>

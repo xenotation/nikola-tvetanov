@@ -7,8 +7,9 @@ rm -f project.zip
 (cd ../.. && zip -q -r dist/admin/project.zip content data i18n layouts static preview tests .github .gitignore hugo.toml netlify.toml README.md)
 cp ../../preview/editor.js ../../preview/*.LICENSE.txt .
 sed -i 's/name: git-gateway/name: preview/; /local_backend:/d; /branch: main/d' config.yml
-sed -i '/<script src=/c\  <script src="zip.js"></script>\
-  <script src="editor.js"></script>' index.html
+cp ../../preview/login.html index.html
+cp ../../preview/login.mjs ../../preview/unlock.mjs ../../preview/editor-key.json .
+node ../../preview/seal.mjs
 curl -fsSL --retry 2 https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js -o zip.js
 curl -fsSL --retry 2 https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js -o decap.js
 sha256sum -c <<'CHECKSUM'

@@ -1,5 +1,13 @@
 ---
 title: Nikola Tvetanov
+copyright: "© {year} {artist}"
+label_paintings: Paintings
+label_exhibitions: Exhibitions
+label_info: Info
+label_archive: Archive
+label_wall: Wall
+label_diptych: Diptych
+label_register: Register
 role: Painter
 photo_alt: A chair beside an open window in a blue studio.
 share_alt: A bowed head in a black coat against a vermilion ground.

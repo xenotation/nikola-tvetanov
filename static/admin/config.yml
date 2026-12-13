@@ -113,8 +113,6 @@ collections:
         name: settings
         file: data/settings.yml
         fields:
-          - {label: Wordmark, name: wordmark, widget: string}
-          - {label: Bulgarian wordmark, name: wordmark_bg, widget: string}
           - {label: Lettering, name: lettering, widget: select, options: [unbounded, outline, solid, serif]}
           - {label: Default background, name: theme, widget: select, options: [auto, light, dark]}
           - {label: Homepage design, name: design, widget: select, options: [archive, wall, diptych, register]}
@@ -138,11 +136,19 @@ collections:
           - {label: Google Search Console verification code, name: verification, widget: string, required: false}
           - {label: Sample content, name: sample, widget: boolean, default: true, hint: "Keep on until all sample records are replaced. This displays the preview notice and disables indexing."}
           - {label: Allow indexing, name: indexable, widget: boolean, default: false, hint: "Enable only for the final site with Sample content off."}
-      - label: English profile and SEO
+      - label: English name, menus and profile
         name: english
         file: content/info.en.md
         fields: &profileFields
           - {label: Artist name, name: title, widget: string}
+          - {label: Copyright notice, name: copyright, widget: string, hint: "Use {year} and {artist} for automatic values."}
+          - {label: Paintings link, name: label_paintings, widget: string}
+          - {label: Exhibitions link, name: label_exhibitions, widget: string}
+          - {label: Info link, name: label_info, widget: string}
+          - {label: Archive link, name: label_archive, widget: string}
+          - {label: Wall link, name: label_wall, widget: string}
+          - {label: Diptych link, name: label_diptych, widget: string}
+          - {label: Register link, name: label_register, widget: string}
           - {label: Practice, name: role, widget: string}
           - {label: Studio image description, name: photo_alt, widget: string}
           - {label: Sharing image description, name: share_alt, widget: string}
@@ -150,7 +156,7 @@ collections:
           - {label: Exhibitions page description, name: shows_description, widget: text}
           - {label: Artist page description, name: description, widget: text}
           - {label: Biography, name: body, widget: markdown, required: false}
-      - label: Български профил и SEO
+      - label: Име, менюта и профил на български
         name: bulgarian
         file: content/info.bg.md
         fields: *profileFields

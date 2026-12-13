@@ -1,5 +1,13 @@
 ---
 title: Никола Цветанов
+copyright: "© {year} {artist}"
+label_paintings: Живопис
+label_exhibitions: Изложби
+label_info: За автора
+label_archive: Архив
+label_wall: Стена
+label_diptych: Диптих
+label_register: Регистър
 role: Живописец
 photo_alt: Стол до отворения прозорец на синьо ателие.
 share_alt: Мъж в черно палто с наведена глава на яркочервен фон.
