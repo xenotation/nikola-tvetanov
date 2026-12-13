@@ -25,3 +25,27 @@ defaultContentLanguage = "en"
 [[module.mounts]]
   source = "static/images"
   target = "assets/images"
+
+# Alternate home pages share the original canonical URL and content.
+[outputs]
+  home = ["HTML", "Archive", "Wall", "Diptych", "Register"]
+
+[outputFormats.Archive]
+  mediaType = "text/html"
+  baseName = "archive/index"
+  isHTML = true
+
+[outputFormats.Wall]
+  mediaType = "text/html"
+  baseName = "wall/index"
+  isHTML = true
+
+[outputFormats.Diptych]
+  mediaType = "text/html"
+  baseName = "diptych/index"
+  isHTML = true
+
+[outputFormats.Register]
+  mediaType = "text/html"
+  baseName = "register/index"
+  isHTML = true

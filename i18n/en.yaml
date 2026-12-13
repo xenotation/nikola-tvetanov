@@ -74,3 +74,21 @@ allImages:
   other: All images
 singleImage:
   other: Single image
+archive:
+  other: Archive
+wall:
+  other: Wall
+diptych:
+  other: Diptych
+register:
+  other: Register
+search:
+  other: Search paintings
+empty:
+  other: No matching paintings
+detail:
+  other: Show brushwork
+previousWork:
+  other: Previous
+nextWork:
+  other: Next

@@ -115,8 +115,19 @@ collections:
         fields:
           - {label: Wordmark, name: wordmark, widget: string}
           - {label: Lettering, name: lettering, widget: select, options: [outline, solid, serif]}
-          - {label: Default background, name: theme, widget: select, options: [light, dark]}
-          - {label: Default view, name: layout, widget: select, options: [grid, list]}
+          - {label: Default background, name: theme, widget: select, options: [auto, light, dark]}
+          - {label: Homepage design, name: design, widget: select, options: [archive, wall, diptych, register]}
+          - {label: Show design switcher, name: switcher, widget: boolean, default: true}
+          - {label: Archive layout, name: layout, widget: select, options: [grid, list]}
+          - label: Opening painting in Diptych
+            name: opening
+            widget: relation
+            required: false
+            collection: paintings
+            search_fields: [title]
+            value_field: "{{slug}}"
+            display_fields: [title, year]
+            hint: Leave empty to begin with the newest work.
           - {label: Zoom accent, name: accent, widget: color, allowInput: true, enableAlpha: false}
           - {label: Email, name: email, widget: string, required: false}
           - {label: Instagram username without @, name: instagram, widget: string, required: false}

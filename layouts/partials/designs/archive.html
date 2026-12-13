@@ -1,0 +1,32 @@
+<div class="archive">
+  <nav aria-label="{{ T "years" }}" class="years">
+    <svg aria-hidden="true" width="100%" height="1" class="connector"><line x1="0" x2="100%" stroke="currentColor"/></svg>
+    {{- range $i, $year := . }}
+      <a href="#y{{ .Key }}" {{ if not $i }}aria-current="location"{{ end }}><span>{{ .Key }}</span></a>
+    {{- end }}
+  </nav>
+  <div class="catalog lightbox" data-view="{{ site.Data.settings.layout }}">
+    <div class="views" role="group" aria-label="{{ T "view" }}">
+      <button aria-pressed="true" aria-label="{{ T "grid" }}" title="{{ T "grid" }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M0 0h8.5v8.5H0zM11.5 0H20v8.5h-8.5zM0 11.5h8.5V20H0zm11.5 0H20V20h-8.5z"/>
+        </svg>
+      </button>
+      <button aria-pressed="false" aria-label="{{ T "list" }}" title="{{ T "list" }}">
+        <svg width="22" height="20" viewBox="0 0 22 20" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M0 2h22M0 10h22M0 18h22"/>
+        </svg>
+      </button>
+    </div>
+    {{- range $i, $year := . }}
+      <section id="y{{ .Key }}">
+        {{ partial "year.html" . }}
+        <div class="works">
+          {{- range $n, $work := .Pages.ByWeight }}
+            {{ partial "item.html" (dict "work" . "eager" (and (eq $i 0) (lt $n 5))) }}
+          {{- end }}
+        </div>
+      </section>
+    {{- end }}
+  </div>
+</div>

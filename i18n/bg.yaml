@@ -74,3 +74,21 @@ allImages:
   other: Всички изображения
 singleImage:
   other: Едно изображение
+archive:
+  other: Архив
+wall:
+  other: Стена
+diptych:
+  other: Диптих
+register:
+  other: Регистър
+search:
+  other: Търсене на картини
+empty:
+  other: Няма намерени картини
+detail:
+  other: Показване на детайл
+previousWork:
+  other: Предишна
+nextWork:
+  other: Следваща

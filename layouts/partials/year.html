@@ -1,0 +1,11 @@
+{{- $project := (index .Pages 0).Params.project }}
+<h2>
+  <span>{{ .Key }}</span>
+  {{- if and $project (eq (len (where .Pages "Params.project" $project)) (len .Pages)) }}
+    {{- with site.GetPage (printf "/exhibitions/%s" $project) }}
+      {{- $label := .Params.short_title | default .Title }}
+      <a class="bracket{{ if gt (strings.RuneCount $label) 18 }} wide{{ end }}"
+         href="{{ .RelPermalink }}">{{ $label }}</a>
+    {{- end }}
+  {{- end }}
+</h2>

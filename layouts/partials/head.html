@@ -35,18 +35,18 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ $artist.Title }}">
-{{ if or (eq .Kind "404") (not $cfg.indexable) $cfg.sample }}
+{{- if or (eq .Kind "404") (not $cfg.indexable) $cfg.sample }}
 <meta name="robots" content="noindex,follow">
-{{ else }}
+{{- else }}
 <meta name="robots" content="index,follow,max-image-preview:large">
-{{ end }}
+{{- end }}
 {{ with $cfg.verification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
-{{ if ne .Kind "404" }}
+{{- if ne .Kind "404" }}
 <link rel="canonical" href="{{ .Permalink }}">
-{{ range .AllTranslations }}
+{{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
 {{ if eq .Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
-{{ end }}
+{{- end }}
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if eq . $artist }}profile{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ $artist.Title }}">
@@ -57,17 +57,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
-{{ $image := "" }}
-{{ with $url }}
-  {{ $source := resources.Get (strings.TrimPrefix "/" .) }}
-  {{ $image = $source.Permalink }}
-  {{ $card := $source.Fit "1200x1200 jpg q88" }}
+{{- $image := "" }}
+{{- with $url }}
+  {{- $source := resources.Get (strings.TrimPrefix "/" .) }}
+  {{- $image = $source.Permalink }}
+  {{- $card := $source.Fit "1200x1200 jpg q88" }}
   <meta property="og:image" content="{{ $card.Permalink }}">
   <meta property="og:image:width" content="{{ $card.Width }}">
   <meta property="og:image:height" content="{{ $card.Height }}">
   <meta property="og:image:alt" content="{{ $alt }}">
   <meta name="twitter:image" content="{{ $card.Permalink }}">
   <meta name="twitter:image:alt" content="{{ $alt }}">
-{{ end }}
+{{- end }}
 {{ partial "schema.html" (dict "page" . "title" $title "description" $desc "image" $image "label" $label) }}
-{{ end }}
+{{- end }}

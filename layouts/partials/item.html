@@ -1,0 +1,21 @@
+{{- with .work }}
+<div class="item">
+  <a class="piece" href="{{ partial "link.html" . }}">
+    {{ partial "image.html" (dict "src" .Params.image "width" 600 "alt" .Params.alt "eager" $.eager) }}
+    <span class="caption">
+      <strong>{{ .Title }} <span>({{ .Params.year }})</span></strong>
+      <span>{{ .Params.medium }}</span>
+      <span>{{ .Params.size }}</span>
+      {{- with .Params.project }}
+        {{- with site.GetPage (printf "/exhibitions/%s" .) }}
+          <span>{{ .Params.short_title | default .Title }}</span>
+        {{- end }}
+      {{- end }}
+    </span>
+  </a>
+  {{ partial "zoom.html" (dict
+    "src" .Params.image "class" "quick" "alt" .Params.alt
+    "caption" (partial "caption.html" .)
+  ) }}
+</div>
+{{- end }}

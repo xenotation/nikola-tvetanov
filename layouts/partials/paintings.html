@@ -1,0 +1,20 @@
+{{- $works := where site.RegularPages "Section" "paintings" }}
+{{- $years := $works.GroupByParam "year" "desc" }}
+
+<h1 class="sr">{{ (site.GetPage "/info").Title }} — {{ T "paintings" }}</h1>
+{{- if site.Data.settings.switcher }}
+  <nav class="designs" aria-label="{{ T "view" }}">
+    {{- range $key := slice "archive" "wall" "diptych" "register" }}
+      {{- $href := site.Home.RelPermalink }}
+      {{- if ne $key site.Data.settings.design }}
+        {{- $href = printf "%s%s/" $href $key }}
+      {{- end }}
+      <a href="{{ $href }}" {{ if eq $ $key }}aria-current="page"{{ end }}>{{ T $key }}</a>
+    {{- end }}
+  </nav>
+{{- end }}
+{{- if $works }}
+  {{ partial (printf "designs/%s.html" .) $years }}
+{{- else }}
+  <p>{{ T "empty" }}</p>
+{{- end }}

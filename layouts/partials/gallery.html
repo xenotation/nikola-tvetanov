@@ -1,14 +1,23 @@
-{{- /* Shared installation photos come from the default language, followed by linked paintings. */ -}}
-{{- $slides := slice -}}
-{{- range $i, $photo := (index .AllTranslations 0).Params.gallery -}}
-  {{- $alt := index . (printf "alt_%s" $.Lang) -}}
-  {{- $title := index . (printf "caption_%s" $.Lang) | default (T "installation") -}}
-  {{- $caption := $title -}}
-  {{- with .credit }}{{ $caption = printf "%s · %s" $title . }}{{ end -}}
-  {{- $slides = $slides | append (dict "id" (printf "view-%d" (add $i 1)) "image" .image "alt" $alt "title" $title "details" .credit "caption" $caption) -}}
-{{- end -}}
-{{- range (where (where site.RegularPages "Section" "paintings") "Params.project" .File.ContentBaseName).ByWeight -}}
-  {{- $details := printf "%s · %s" .Params.medium .Params.size -}}
-  {{- $slides = $slides | append (dict "id" .File.ContentBaseName "image" .Params.image "alt" .Params.alt "title" .Title "work" . "details" $details "caption" (partial "caption.html" .)) -}}
-{{- end -}}
-{{- return $slides -}}
+{{/* Documentation is shared between languages and precedes the paintings. */}}
+{{ $slides := slice }}
+{{ range $i, $photo := (index .AllTranslations 0).Params.gallery }}
+  {{ $alt := index . (printf "alt_%s" $.Lang) }}
+  {{ $title := index . (printf "caption_%s" $.Lang) | default (T "installation") }}
+  {{ $caption := $title }}
+  {{ with .credit }}{{ $caption = printf "%s · %s" $title . }}{{ end }}
+  {{ $slides = $slides | append (dict
+    "id" (printf "view-%d" (add $i 1))
+    "image" .image "alt" $alt "title" $title
+    "details" .credit "caption" $caption
+  ) }}
+{{ end }}
+{{ $works := where site.RegularPages "Section" "paintings" }}
+{{ range (where $works "Params.project" .File.ContentBaseName).ByWeight }}
+  {{ $slides = $slides | append (dict
+    "id" .File.ContentBaseName "work" .
+    "image" .Params.image "alt" .Params.alt "title" .Title
+    "details" (printf "%s · %s" .Params.medium .Params.size)
+    "caption" (partial "caption.html" .)
+  ) }}
+{{ end }}
+{{ return $slides }}

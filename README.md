@@ -4,6 +4,18 @@
 
 A bilingual Hugo portfolio with a chronological painting index, exhibition pages, a dark view and PhotoSwipe 5.4.4. The bundled paintings are generated examples. All exhibition details, work titles, dates, sizes and materials are illustrative.
 
+## Comparing the designs
+
+The archive stays at the main address. Each design reads the same paintings and exhibitions. The language switch keeps the selected design and painting in the viewer.
+
+- [Wall](https://xenotation.github.io/nikola-tvetanov/wall/) hangs works at different sizes around each year and series. Select a painting to visit its exhibition or the plus sign to zoom.
+- [Diptych](https://xenotation.github.io/nikola-tvetanov/diptych/) pairs a canvas with its colours. Select the blurred panel to examine the brushwork. Select the painting for the lightbox. Move between works using the thumbnails, previous and next buttons or keyboard.
+- [Register](https://xenotation.github.io/nikola-tvetanov/register/) puts a searchable list beside a large preview. Hover or tab through the list. Search by title, medium, dimensions or year. The lightbox follows the filtered set.
+
+In **Artist and settings → Site settings**, select **Homepage design** and optionally **Opening painting in Diptych**. The automatic background is dark for Register and light elsewhere. Turn off **Show design switcher** to remove the comparison links. The other designs remain reachable by URL. The canonical URL for each language stays the same.
+
+The home page templates are in `layouts/partials/designs/`. Shared styles are in `static/style.css`, and the three alternatives are in `static/designs.css`. Both build paths keep the HTML and CSS unminified.
+
 ## Editing
 
 On the hosted demo choose **Login** if prompted. No credentials are needed. Decap’s **Publish now** saves to the current tab. **Download edited Hugo ZIP** exports the project before you leave or reload. The demo has no GitHub credentials. A repository maintainer can review the exported changes and commit them to main to publish.
@@ -17,7 +29,7 @@ Open [Decap](http://localhost:1313/admin/) and [the site](http://localhost:1313/
 
 - **Series and exhibitions** stores paired English and Bulgarian files. Add a title in both languages and a year. Enter the opening date to include an exhibition in the index. Leave dates empty for a series.
 - **Paintings** stores separate titles, descriptions, techniques, sizes and notes per language. The image, year, sort order and optional exhibition or series are shared. Use JPEG, PNG or WebP. Smaller order numbers come first. Leave the project blank for a standalone work.
-- **Artist and settings** contains the two profiles and their search descriptions. **Site settings** controls the wordmark, lettering, default theme, grid or list view, accent colour, contacts, sharing and profile images, site verification and indexing. Visitors’ theme and layout choices take precedence over the defaults.
+- **Artist and settings** contains the two profiles and their search descriptions. **Site settings** controls the wordmark, lettering, default theme, grid or list view, accent colour, contacts, sharing and profile images, site verification and indexing. Visitors can override the background per design and switch between grid and list within Archive.
 - Interface translations live in `i18n/`. Keep matching filenames before the language suffix on both sides, for example `red-collar.en.md` and `red-collar.bg.md`.
 
 ## Exhibition pages
@@ -39,7 +51,7 @@ sh preview/build.sh https://xenotation.github.io/nikola-tvetanov/
 python3 tests/check.py https://xenotation.github.io/nikola-tvetanov/
 ```
 
-For a standalone production build, use `hugo --minify --cleanDestinationDir --baseURL https://your-domain.example/` and publish `dist/`. This omits the demo editor and downloadable project. Configure authenticated editing on the final host. The Netlify example uses its URL environment variable.
+For a standalone production build, use `hugo --cleanDestinationDir --baseURL https://your-domain.example/` and publish `dist/`. This omits the demo editor and downloadable project. Configure authenticated editing on the final host. The Netlify example uses its URL environment variable.
 
 Replace the sample content and remove unused sample images before launch. Turn off **Sample content** and enable **Allow indexing** only on the canonical deployment. The sample flag always overrides indexing. Check both profiles and the image descriptions. Submit the production `sitemap.xml` to search engines. Robots directives on a project subpath are carried in page metadata. Only a file at the origin root controls site-wide crawling.
 

@@ -56,6 +56,10 @@ def local(url):
     return path
 
 
+# Alternate designs have their own routes, with one canonical home per language.
+designs = ('archive', 'wall', 'diptych', 'register')
+alternates = {base + lang + key + '/': base + lang
+              for key in designs for lang in ('', 'bg/')}
 pages = {}
 for path in root.rglob('index.html'):
     if path.parent in [root / 'admin', root / 'en']:
@@ -63,10 +67,14 @@ for path in root.rglob('index.html'):
     url = base + path.relative_to(root).as_posix()[:-len('index.html')]
     page = pages[url] = Page(path)
     lang = page.tags['html'][0]['lang']
-    assert lang in ['en', 'bg'] and page.alts[lang] == page.canonical == url, url
+    canonical = alternates.get(url, url)
+    assert lang in ['en', 'bg'] and page.alts[lang] == page.canonical == canonical, url
+    assert len(path.read_text().splitlines()) > 25, 'Expected readable HTML'
+    if url in alternates:
+        assert page.tags['html'][0]['data-design'] == path.parent.name, url
     assert set(page.alts) == {'en', 'bg', 'x-default'} and page.alts['en'] == page.alts['x-default'], url
     assert len(page.tags['h1']) == len(page.tags['title']) == 1, url
-    assert page.meta['og:url'] == page.schema['url'] == url and page.schema['inLanguage'] == lang, url
+    assert page.meta['og:url'] == page.schema['url'] == canonical and page.schema['inLanguage'] == lang, url
     assert page.meta['description'] == page.meta['og:description'] and page.meta['description'], url
     assert page.meta['og:image:alt'] and page.meta['og:image'] == page.meta['twitter:image'], url
     local(page.meta['og:image'])
@@ -81,6 +89,21 @@ for path in root.rglob('index.html'):
 def gallery(page):
     return [a for a in page.tags.get('a', []) if 'data-pswp-width' in a]
 
+
+for url, home in alternates.items():
+    page = pages[url]
+    works = gallery(page)
+    assert len(works) == len(page.schema['mainEntity']['itemListElement']), url
+    assert [a['href'] for a in works] == [a['href'] for a in gallery(pages[home])], url
+    if not works:
+        continue
+    design = page.tags['html'][0]['data-design']
+    if design == 'diptych':
+        slides = page.tags['figure']
+        assert len(slides) == len(works) and len([s for s in slides if 'hidden' not in s]) == 1
+        assert all('#' + f['data-name'] in page.links for f in slides)
+    if design == 'register':
+        assert any(i.get('type') == 'search' and i.get('aria-label') for i in page.tags['input'])
 
 links = 0
 for url, page in pages.items():
@@ -126,7 +149,7 @@ for sitemap in sitemaps:
             assert image == pages[url].schema['mainEntity']['image']['contentUrl'], url
             local(image)
             count += 1
-assert set(pages) == seen, set(pages) ^ seen
+assert set(pages) - set(alternates) == seen, set(pages) ^ seen
 assert base+'sitemap.xml' in (root / 'robots.txt').read_text()
 for path in ('404.html', 'bg/404.html', 'admin/index.html'):
     assert 'noindex' in Page(root / path).meta['robots']
@@ -134,5 +157,5 @@ for font in re.findall(r'url\((fonts/.*?)\)', (root / 'style.css').read_text()):
     local(base+font)
 config = (root / 'admin/config.yml').read_text()
 assert not re.search(r'widget: list\s+i18n: duplicate', config)
-assert all('name: '+key in config for key in ['gallery', 'curator', 'collaborators', 'texts', 'url_key'])
+assert all('name: '+key in config for key in ['gallery', 'curator', 'collaborators', 'texts', 'url_key', 'design', 'opening', 'switcher'])
 print(f'Passed {len(pages)} pages, {links} links and assets, {count} image records, both sitemaps and error pages.')

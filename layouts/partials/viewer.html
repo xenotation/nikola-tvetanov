@@ -1,26 +1,38 @@
 <section class="show-gallery" aria-label="{{ T "showWorks" }}">
   <div class="stage lightbox" aria-live="polite">
-    {{ range $i, $slide := . }}
+    {{- range $i, $slide := . }}
       <figure data-name="{{ .id }}">
-        {{ partial "zoom.html" (dict "src" .image "class" "canvas" "alt" .alt "caption" .caption "eager" (eq $i 0)) }}
+        {{ partial "zoom.html" (dict
+          "src" .image "class" "canvas" "alt" .alt
+          "caption" .caption "eager" (eq $i 0)
+        ) }}
         <figcaption>
-          {{ if .work }}<a href="{{ .work.RelPermalink }}" title="{{ T "caption" }}">{{ .title }} ({{ .work.Params.year }})</a>{{ else }}<span>{{ .title }}</span>{{ end }}
-          {{ with .details }} <small>{{ . }}</small>{{ end }}
+          {{- if .work }}
+            <a href="{{ .work.RelPermalink }}" title="{{ T "caption" }}">
+              {{ .title }} ({{ .work.Params.year }})
+            </a>
+          {{- else }}
+            <span>{{ .title }}</span>
+          {{- end }}
+          {{ with .details }}<small>{{ . }}</small>{{ end }}
         </figcaption>
       </figure>
-    {{ end }}
+    {{- end }}
   </div>
-  {{ if gt (len .) 1 }}
+  {{- if gt (len .) 1 }}
     <div class="gallery-controls">
       <span class="position" aria-live="polite"><span>1</span> / {{ len . }}</span>
-      <button class="bracket" type="button" aria-pressed="false" data-single="{{ T "singleImage" }}" data-all="{{ T "allImages" }}">{{ T "allImages" }}</button>
+      <button class="bracket" type="button" aria-pressed="false"
+              data-single="{{ T "singleImage" }}" data-all="{{ T "allImages" }}">
+        {{ T "allImages" }}
+      </button>
     </div>
     <nav class="strip" aria-label="{{ T "showWorks" }}">
-      {{ range . }}
+      {{- range . }}
         <a href="#{{ .id }}" aria-label="{{ .caption }}" title="{{ .caption }}">
           {{ partial "image.html" (dict "src" .image "width" 180 "alt" "") }}
         </a>
-      {{ end }}
+      {{- end }}
     </nav>
-  {{ end }}
+  {{- end }}
 </section>

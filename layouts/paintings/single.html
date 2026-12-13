@@ -1,28 +1,35 @@
 {{ define "main" }}
-{{ $show := false }}
+{{- $show := false }}
 {{ with .Params.project }}{{ $show = site.GetPage (printf "/exhibitions/%s" .) }}{{ end }}
+{{- $archive := site.Home.RelPermalink }}
+{{- if eq site.Data.settings.design "diptych" }}
+  {{- $archive = printf "%sarchive/" $archive }}
+{{- end }}
 <nav class="crumbs" aria-label="{{ T "crumbs" }}">
   <a href="{{ site.Home.RelPermalink }}">{{ T "paintings" }}</a>
-  <a href="{{ site.Home.RelPermalink }}#y{{ .Params.year }}">{{ .Params.year }}</a>
+  <a href="{{ $archive }}#y{{ .Params.year }}">{{ .Params.year }}</a>
   {{ with $show }}<a href="{{ partial "link.html" $ }}">{{ .Title }}</a>{{ end }}
   <span aria-current="page">{{ .Title }}</span>
 </nav>
 <article class="viewer lightbox">
   <figure>
-    {{ partial "zoom.html" (dict "src" .Params.image "class" "canvas" "alt" .Params.alt "caption" (partial "caption.html" .) "eager" true) }}
+    {{ partial "zoom.html" (dict
+      "src" .Params.image "class" "canvas" "alt" .Params.alt
+      "caption" (partial "caption.html" .) "eager" true
+    ) }}
     <figcaption>
       <h1>{{ .Title }} <small>({{ .Params.year }})</small></h1>
       <p>{{ .Params.medium }}<br>{{ .Params.size }}</p>
       {{ .Content }}
-      {{ with $show }}
+      {{- with $show }}
         <div class="show-note">
           {{ if .Params.start }}<a href="{{ .Parent.RelPermalink }}">{{ T "exhibition" }}</a>{{ else }}{{ T "series" }}{{ end }}
           <h2><a href="{{ partial "link.html" $ }}" class="bracket">{{ .Title }}</a></h2>
           {{ with partial "place.html" . }}{{ . }}<br>{{ end }}
           {{ partial "dates.html" . }}
         </div>
-      {{ end }}
+      {{- end }}
     </figcaption>
   </figure>
 </article>
-{{ end }}
+{{- end }}

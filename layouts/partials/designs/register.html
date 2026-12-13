@@ -1,0 +1,31 @@
+<div class="register">
+  <input type="search" aria-label="{{ T "search" }}" placeholder="{{ T "search" }}">
+  <div class="entries lightbox">
+    {{- range . }}
+      <section id="y{{ .Key }}">
+        <h2>{{ .Key }}</h2>
+        {{- range .Pages.ByWeight }}
+          <div class="entry">
+            <a class="record" href="{{ partial "link.html" . }}">
+              <span>{{ .Title }}</span>
+              <small>{{ .Params.size }}</small>
+            </a>
+            {{ partial "zoom.html" (dict
+              "src" .Params.image "class" "quick" "alt" .Params.alt
+              "caption" (partial "caption.html" .)
+            ) }}
+          </div>
+        {{- end }}
+      </section>
+    {{- end }}
+    <p role="status" hidden>{{ T "empty" }}</p>
+  </div>
+  <figure class="proof">
+    <button type="button" aria-label="{{ T "open" }}">
+      {{- with index (index . 0).Pages.ByWeight 0 }}
+        {{ partial "image.html" (dict "src" .Params.image "width" 1440 "alt" .Params.alt "eager" true) }}
+      {{- end }}
+    </button>
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+</div>

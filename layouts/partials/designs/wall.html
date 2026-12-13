@@ -1,0 +1,15 @@
+<div class="wall lightbox">
+  <nav aria-label="{{ T "years" }}" class="wall-years">
+    {{- range . }}
+      <a href="#y{{ .Key }}">{{ .Key }}</a>
+    {{- end }}
+  </nav>
+  {{- range $i, $year := . }}
+    <section id="y{{ .Key }}">
+      {{ partial "year.html" . }}
+      {{- range $n, $work := .Pages.ByWeight }}
+        {{ partial "item.html" (dict "work" . "eager" (and (eq $i 0) (lt $n 3))) }}
+      {{- end }}
+    </section>
+  {{- end }}
+</div>

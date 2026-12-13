@@ -5,12 +5,23 @@ if (/^#(invite|recovery|confirmation)_token=/.test(location.hash)) {
 }
 
 const root = document.documentElement
+const {design, home} = root.dataset
+if (design !== root.dataset.default && ['archive', 'wall', 'diptych', 'register'].includes(design)) {
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (link.closest('.designs') || link.getAttribute('href').startsWith('#')) continue
+    const toHome = link.origin === location.origin && link.pathname === home
+    const translation = link.closest('.languages') && document.querySelector('.designs, .wall, .register, .diptych, .archive')
+    if (toHome && design === 'diptych' && link.hash.startsWith('#y')) continue
+    if (toHome || translation) link.pathname += design + '/'
+  }
+}
+
 const theme = document.querySelector('#theme')
 theme.setAttribute('aria-pressed', root.classList.contains('dark'))
 theme.onclick = () => {
   const dark = root.classList.toggle('dark')
   theme.setAttribute('aria-pressed', dark)
-  try { localStorage.ntDark = dark } catch {}
+  try { localStorage['ntDark-' + root.dataset.design] = dark } catch {}
 }
 
 const catalog = document.querySelector('.catalog')
@@ -66,21 +77,29 @@ const gallery = document.querySelector('.show-gallery')
 const figures = [...document.querySelectorAll('figure[data-name]')]
 const thumbs = [...document.querySelectorAll('.strip a')]
 const switcher = gallery?.querySelector('.gallery-controls button')
-let current = 0
+const opening = Number(gallery?.dataset.opening || 0)
+let current = opening
 
 function selectWork() {
   document.querySelectorAll('.languages a').forEach(a => a.hash = location.hash)
   if (!gallery) return
   const index = figures.findIndex(f => encodeURIComponent(f.dataset.name) === location.hash.slice(1))
-  if (index >= 0 || !location.hash) current = Math.max(0, index)
+  if (index >= 0) current = index
+  else if (!location.hash) current = opening
   const all = gallery.classList.contains('overview')
   figures.forEach((f,i) => f.hidden = !all && i !== current)
   thumbs.forEach((a,i) => i === current ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'))
-  if (switcher) gallery.querySelector('.position span').textContent = current + 1
+  if (thumbs.length) gallery.querySelector('.position span').textContent = current + 1
 }
 function moveTo(index) {
   history.replaceState(null, '', thumbs[index].hash)
   selectWork()
+}
+function stepBy(step) {
+  moveTo((current + step + thumbs.length) % thumbs.length)
+}
+for (const button of document.querySelectorAll('.pager button')) {
+  button.onclick = () => stepBy(Number(button.dataset.step))
 }
 if (switcher) switcher.onclick = () => {
   const all = gallery.classList.toggle('overview')
@@ -95,15 +114,65 @@ addEventListener('keydown', e => {
   if (!thumbs.length || document.querySelector('.pswp, .overview') || e.altKey || e.ctrlKey || e.metaKey) return
   const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0
   if (step) {
-    moveTo((current + step + thumbs.length) % thumbs.length)
+    stepBy(step)
     if (thumbs.includes(document.activeElement)) thumbs[current].focus()
   }
 })
 
+// The second half of a diptych can be inspected as a moving detail.
+for (const panel of document.querySelectorAll('.study')) {
+  panel.onclick = () => panel.setAttribute('aria-pressed', panel.getAttribute('aria-pressed') !== 'true')
+  panel.onpointermove = event => {
+    const box = panel.getBoundingClientRect()
+    panel.style.setProperty('--x', 100 * (event.clientX - box.left) / box.width + '%')
+    panel.style.setProperty('--y', 100 * (event.clientY - box.top) / box.height + '%')
+  }
+}
+
+const register = document.querySelector('.register')
+let previewWork
+if (register) {
+  const rows = [...register.querySelectorAll('.entry')]
+  const search = register.querySelector('input')
+  const proof = register.querySelector('.proof')
+  const picture = proof.querySelector('img')
+  let selected
+
+  previewWork = row => {
+    selected?.classList.remove('selected')
+    selected = row
+    proof.hidden = !row
+    register.querySelector('[role=status]').hidden = !!row
+    if (!row) return
+    row.classList.add('selected')
+    const zoom = row.querySelector('.zoom')
+    if (picture.src !== zoom.href) picture.src = zoom.href
+    picture.alt = zoom.dataset.alt
+    proof.querySelector('figcaption').textContent = zoom.dataset.caption
+    proof.querySelector('button').onclick = () => zoom.click()
+  }
+
+  for (const row of rows) {
+    row.onpointerenter = () => previewWork(row)
+    row.addEventListener('focusin', () => previewWork(row))
+  }
+  search.oninput = () => {
+    const term = search.value.toLowerCase().trim()
+    for (const row of rows) {
+      row.hidden = !row.querySelector('.zoom').dataset.caption.toLowerCase().includes(term)
+    }
+    for (const section of register.querySelectorAll('section')) {
+      section.hidden = !section.querySelector('.entry:not([hidden])')
+    }
+    previewWork(rows.find(row => !row.hidden))
+  }
+  search.oninput()
+}
+
 if (document.querySelector('.zoom')) {
   const ui = document.body.dataset
   const lightbox = new PhotoSwipeLightbox({
-    gallery: '.lightbox', children: 'a.zoom',
+    gallery: '.lightbox', children: register ? '.entry:not([hidden]) a.zoom' : 'a.zoom',
     pswpModule: () => import('./vendor/photoswipe.esm.min.js'),
     closeTitle: ui.close, zoomTitle: ui.zoom, arrowPrevTitle: ui.prev, arrowNextTitle: ui.next,
     errorMsg: ui.error, bgOpacity: .96, showHideAnimationType: 'fade',
@@ -118,6 +187,7 @@ if (document.querySelector('.zoom')) {
       pswp.on('change', () => {
         el.textContent = pswp.currSlide.data.element.dataset.caption
         if (thumbs.length && current !== pswp.currIndex) moveTo(pswp.currIndex)
+        if (register) previewWork(pswp.currSlide.data.element.closest('.entry'))
       })
     }
   }))

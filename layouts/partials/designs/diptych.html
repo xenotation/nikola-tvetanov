@@ -1,0 +1,54 @@
+{{- $works := slice }}
+{{- range . }}
+  {{- $works = $works | append .Pages.ByWeight }}
+{{- end }}
+{{- $opening := 0 }}
+{{- range $i, $work := $works }}
+  {{- if eq .File.ContentBaseName site.Data.settings.opening }}
+    {{- $opening = $i }}
+  {{- end }}
+{{- end }}
+
+<section class="diptych show-gallery" aria-label="{{ T "paintings" }}" data-opening="{{ $opening }}">
+  <div class="pager">
+    <button type="button" data-step="-1">{{ T "previousWork" }}</button>
+    <span class="position" aria-live="polite"><span>{{ add $opening 1 }}</span> / {{ len $works }}</span>
+    <button type="button" data-step="1">{{ T "nextWork" }}</button>
+  </div>
+  <div class="pair lightbox">
+    {{- range $i, $work := $works }}
+      {{- $image := resources.Get (strings.TrimPrefix "/" .Params.image) }}
+      <figure data-name="{{ .File.ContentBaseName }}" style="--ratio: {{ div (float $image.Width) $image.Height }}"
+              {{ if ne $i $opening }}hidden{{ end }}>
+        {{ partial "zoom.html" (dict
+          "src" .Params.image "class" "canvas" "alt" .Params.alt
+          "caption" (partial "caption.html" .) "eager" (eq $i $opening)
+        ) }}
+        <button class="study" type="button" aria-label="{{ T "detail" }}"
+                title="{{ T "detail" }}" aria-pressed="false">
+          {{ partial "image.html" (dict "src" .Params.image "width" 1440 "alt" "" "eager" (eq $i $opening)) }}
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <figcaption>
+          <div>{{ .Params.medium }}<br>{{ .Params.size }}</div>
+          <h2>
+            <small>{{ .Params.year }}</small>
+            <a class="bracket" href="{{ partial "link.html" . }}">{{ .Title }}</a>
+          </h2>
+          {{- with .Params.project }}
+            {{- with site.GetPage (printf "/exhibitions/%s" .) }}
+              <a class="bracket" href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a>
+            {{- end }}
+          {{- end }}
+        </figcaption>
+      </figure>
+    {{- end }}
+  </div>
+  <nav class="strip" aria-label="{{ T "paintings" }}">
+    {{- range $works }}
+      <a href="#{{ .File.ContentBaseName }}" aria-label="{{ .Title }}" title="{{ .Title }}">
+        {{ partial "image.html" (dict "src" .Params.image "width" 180 "alt" "") }}
+      </a>
+    {{- end }}
+  </nav>
+</section>

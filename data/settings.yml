@@ -1,7 +1,10 @@
 wordmark: Nikola Tvetanov
 lettering: outline
-theme: light
+theme: auto
+design: archive
+switcher: true
 layout: grid
+opening: night-swim
 accent: '#ecff80'
 sample: true
 indexable: false
